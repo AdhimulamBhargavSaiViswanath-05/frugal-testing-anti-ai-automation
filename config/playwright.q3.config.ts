@@ -24,6 +24,18 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: "retain-on-failure",
   },
+  webServer: {
+    cwd: "..",
+    command:
+      "npx --yes -p node@24.24.0 node node_modules/tsx/dist/cli.mjs src/q3/fixture-server/server.ts",
+    url: "http://127.0.0.1:3003/",
+    reuseExistingServer: false,
+    timeout: 120_000,
+    env: {
+      NODE_ENV: "test",
+      Q3_PORT: "3003",
+    },
+  },
   projects: [
     {
       name: "chromium",
