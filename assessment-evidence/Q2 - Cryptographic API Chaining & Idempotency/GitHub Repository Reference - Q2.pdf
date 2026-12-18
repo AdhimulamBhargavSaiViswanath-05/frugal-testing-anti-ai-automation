@@ -1,0 +1,188 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation)
+>> /Border [ 0 0 0 ] /Rect [ 183.0787 692.2951 304.4763 704.4951 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation)
+>> /Border [ 0 0 0 ] /Rect [ 135.0892 544.6501 468.709 554.9701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/assessment-evidence/Q2%20-%20Cryptographic%20API%20Chaining%20%26%20Idempotency/README.md)
+>> /Border [ 0 0 0 ] /Rect [ 180.9702 526.4501 535.6256 536.7701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/assessment-evidence/Q2%20-%20Cryptographic%20API%20Chaining%20%26%20Idempotency/README.md)
+>> /Border [ 0 0 0 ] /Rect [ 54.18898 514.2501 499.6432 524.5701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/src/q2/README.md)
+>> /Border [ 0 0 0 ] /Rect [ 54.18898 483.8501 506.807 494.1701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/tests/q2/q2-idempotency.spec.ts)
+>> /Border [ 0 0 0 ] /Rect [ 147.9978 465.6501 537.5434 475.9701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/tests/q2/q2-idempotency.spec.ts)
+>> /Border [ 0 0 0 ] /Rect [ 54.18898 453.4501 163.6498 463.7701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/config/playwright.q2.config.ts)
+>> /Border [ 0 0 0 ] /Rect [ 54.18898 423.0501 540.2868 433.3701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/src/q2/mock-server/server.ts)
+>> /Border [ 0 0 0 ] /Rect [ 59.58978 379.8501 168.0616 390.1701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/src/q2/helpers/idempotency.ts)
+>> /Border [ 0 0 0 ] /Rect [ 59.58978 361.6501 173.8236 371.9701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation/blob/main/tests/q2/q2-idempotency.spec.ts)
+>> /Border [ 0 0 0 ] /Rect [ 59.58978 343.4501 182.9138 353.7701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/Annots [ 4 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 
+  15 0 R ] /Contents 21 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 20 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+17 0 obj
+<<
+/Contents 22 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 20 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+18 0 obj
+<<
+/PageMode /UseNone /Pages 20 0 R /Type /Catalog
+>>
+endobj
+19 0 obj
+<<
+/Author (Adhimulam Bhargav Sai Viswanath) /CreationDate (D:20261219020848+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261219020848+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Q2 \205 Cryptographic API Chaining & Idempotency Testing) /Title (GitHub Repository Reference \205 Q2) /Trapped /False
+>>
+endobj
+20 0 obj
+<<
+/Count 2 /Kids [ 16 0 R 17 0 R ] /Type /Pages
+>>
+endobj
+21 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2076
+>>
+stream
+Gb!#]>>s99'RnB33%sX&SOSq+4)[C5Q5s-OKUpea^*pE&X8%E#P@f=CNoXG=P7SPICjAQ\9D82,GHNt<^jq!'cR8lT)hI[E!22*8!-+)&UIuG_H4R]$%ft9J,RD6eHljTf`rr-<pWu:[%ih&=,$s2)*tSl9#sFC!hUuQc5^tgKb/!jEJV720[C(PF:D]ePG@rTL>[Q;nN37p8^i8d_0H>I'+8cG?mkB'c6/;*M[K:Hc(6D7)`5p;?)3N";XqLlB6P'%p+NJ\2!ceXg2\`u'lG:$$Q`?EF<[K#Be*@B$:RK3l5(u5Z,3E$2.%WqM)"C4TI+eTFnPHaXMDucVJ1.inWkWuK#/LLD`'lu0(4cI2`Zc*o6eJg--'LFq<WN<EbG#WLOE8LrUR3e_MB#_>K?23"B098?/]fAFniYnc.3tjF6W?UuX0TfVXWFMm?<);94OdQF,"F=Z6j7QBeb]8CfAfaEO!<^$`'X#c5q;I&$<1Hj>1V_56r4W+N-H;5``1Jk`h`Br=(^o!:qnK*,UO^eiSa@GQN?A:.pg]9Fb:XED;IWarrEI4)EJ!tkSmTbdpB2L,MMYo1/IW:Q/jWEf@03,$gX2<^l9d$6GnT*7_pb2f[b4_!odi+%p,k",_FC96/.Q\)aVOT.<0c$T)R^9(;/m9'3S+6g/j8TpK=XeT8>b4<KS.Xg53iTT-3T!"C02l0)+]2EflikT>l`/lBGjm$'S<]Gg"%_U7/?WWMGU2B,#PVj;^e^1Wf29frt4pASu7S1%Cc>WK68:e@Sid4D57XW5p`[a8<8m3<X[26=+7HlNY2I"+<XYpJ>%#((j2J,(?IoEk!&pmap)SPe)]Ljb[O\l6D6A+t#:geCju^Y9&8`4VT_5!sPPYU(E(\G$t*ELKp4KEb,GMLli_3^:?qreh#eR!e,1%H*4^,g9Tg/aBhIG!Yi"cR-Wj,4V)i*7<?.IFEIE.=u=jS7B3n4/Xl!;EE*)tZIQo,RAO_GXU3RdB);cC[u1jLI?FtodY;<p#cR-.RW[.7fuBn\Z06t?k^F00F$4DUn,@@l3Y_DE)l88[/3Tkq+a//R*.K3I%n:BYiELF4Os8p6M[c^'*]K/H/l[hF<[X1j'e63'-n6uf:M.%A?F8;U&A"p'>de*si+J>S\F,u20@obW^C*oi3%`-EE\NKEXpimm1$gQ%>;u21ir0P/:\s/tMGLE/o\Ds^HpmK:oo:G<FjAR4`QR9>AoRn#$CeL`bG&_,@2+^os07Bb6R<uCJc6:1/j\p[e+\QQ*3N3uT1Lb3<)ZqL.uuUdktPsFXu)IUZnL"%M=`5"W=IV2T`gLe-aq!.<9+]IXeen[GOs#_S5l`MU'HRES"8cM6a&rAl`0!i`fY9Re.[u8/m*LN=3>f"TmY-NMqH=4ke:DDq8fD_I!+Jq%H"+oGJKa<[,eNug4@`[['MPK]ch(Vc`[\(Rs6O;L[ioe7l>Rc]!s4!al/oZT7?,$9rj:u^_bWRI+pT)DL7?;l@Z1+<XCo(Mn.h&'=k'+L`eS<YJH8tnu;a3A2%SPce/0/k1WMV=:1lUi]8h1(`10)el`6OLj4]#'_U$%dHqmC-Sn]\&E8%_,"Z#me>#Pj6iC.lMVOK1Yl6dgbVYC,S&9:`5I'T=d-)-Vg5d3i:sb/@;+Q)\n]_ruJQWM;NLe9%eTj2IlP&K/i95esk^,RoSthji1Lf+FZkW_:l_CMa8'Vc(A,Ct$qH=94`r[N^];kR_1<q<,YcC/ZV3k6,PdAKmYUl=W9@Gm8q6Jk\cKrSI&*Y#R<!P'%J\P*&qZ^uPi=K>j0eHuX@!Qu-/8&Ujs70W<I<@X*,hZY'YSQb7D0Dn@j@jQa6^k*]bQL!(8Zlfr=!1HG;kA'P'T_546PmX:qsYp.qJMpSeqo2AFf`d=kbo,kQ3qf_!P@`FoBLF7FO3<aL4SAgUp9(\p@E!j\fTYu3D<tGR2FpJ=JS3fR8J98`:N`=i9T2F<;O?Q9GR-3Z-h!;(UmKC2%"`%0lV([NKhM/V-$cA?o'JMLIV!g%A'>)k&B6ZFL,-s4P,E\]<CA'/BU"Z\-.Rf?N^t!P)]#;^&J*&^$Dp~>endstream
+endobj
+22 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 976
+>>
+stream
+Gau1+969/N'SZ;\'k^$(&]LsI@s1P.A;V;&R#K_';9RRrBN]@$\J*;mVrV_S#p_s<JrOT3Y3nI9e!1QaLlj6`(kD>i0!>p6.@L`<c>k``ERdJOd4lua2J5T]eJ64V@7_=a&4:O]Yp?O5'J,6M3Xst%hGtBX?1bikjUYk@$8fXuUC+aVP*Df:aQBt-/CF(mHK;qQBA+5.\(K.<D@)Uu`FirU+FPn#[W.8B/Mf2.nB(FEb-0SnUY3+iIRj!8OT%9:r1a*5AbH'HhiX9WiJr82i%mbs@db(XUqIJ#54#4(Q6<^$$-JY61bNAlq8mB,4AObm+\UM^m,=A\ABUtqFk-4SnuH*%$2Rk(E^uFB;DTZeGXkl3>[D&YMTt2#I<mW8QJS0!:(cY5)iWSHBPB0Sq2iiAh-P3O3fb<Sr#gu)>gq_(_E3-YRU;/rnTq,aJ^&7^$r,&2/@e>t8-aTs0)^aHUbl5gP=k]IHYDHU0llHQ^0?Y1Xo0$PBmD''E^3m9lp#<]:Bm,pK!<`/a'?0Oq^4mNn/])/E!9%__j`gR,CkgC$(ZJ9_;KmFM&*DF6.:B9*j#"*1qWi0A4p+Q>O9E+g"hPe7:#gi5gHAoq/#R4-28ou<LtL>M6Ia$Yr]%g361D\UmDbtnu?(t>o&6inDuN]7@?<`T;C;T#0Z9U/h=0=bdY^On0][>Y5HK4gEDDLoKBm76M]6fNt.I:Z2pILg0:<d[AW+"Dg+2YZ%jQN+R9g2iQ+@SNRLWoTk<r:H"q>9V`V'.ORo.h7r-gM/2%(hFu3*Da7.&hlf!1OpV/E5OrKBu_ldXkf;HQGUr/qq.EH,2OoE8*K9CQLYbVaM_Qp#c39cEn^Mt+#eC[p,7K8*s.#NM8qc2?/'Wu2ddTJ@WdZ2ngF6)+Ag0^r+MVG0RIf0$,oLQ.]d7HbDprMsH^mW<%E!m@?(qXZGcGPJIVNm^J(:tHuQOZbm3VpMe7e?r$I.k8~>endstream
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000567 00000 n 
+0000000672 00000 n 
+0000000907 00000 n 
+0000001243 00000 n 
+0000001579 00000 n 
+0000001841 00000 n 
+0000002120 00000 n 
+0000002399 00000 n 
+0000002677 00000 n 
+0000002953 00000 n 
+0000003230 00000 n 
+0000003509 00000 n 
+0000003802 00000 n 
+0000004008 00000 n 
+0000004078 00000 n 
+0000004440 00000 n 
+0000004508 00000 n 
+0000006676 00000 n 
+trailer
+<<
+/ID 
+[<306841e8e4c540d8cbfea8c90c1f8b03><306841e8e4c540d8cbfea8c90c1f8b03>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 19 0 R
+/Root 18 0 R
+/Size 23
+>>
+startxref
+7743
+%%EOF
