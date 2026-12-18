@@ -25,4 +25,16 @@ export default defineConfig([
       "@typescript-eslint/no-explicit-any": "error",
     },
   },
+  {
+    files: ["src/q1/app/**/*.js"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        document: "readonly",
+        fetch: "readonly",
+        performance: "readonly",
+        window: "readonly",
+      },
+    },
+  },
 ]);
