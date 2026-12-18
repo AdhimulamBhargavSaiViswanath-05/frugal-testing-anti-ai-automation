@@ -58,13 +58,13 @@ Open `http://127.0.0.1:3003/`.
 - `02 - Source Code/` contains the Q3 source, test, matching `config/` path, and shared
   package/configuration files. Its structure mirrors the repository, and `npm run test:q3` resolves
   to the copied Q3 config.
+- `03 - Workflow Video/q3_workflow_video_explanation.mp4` is included using Git LFS.
+- `03 - Workflow Video/README.md` describes the recording and reproduction steps.
 - `04 - GenAI History/q3-prompt-history.txt` contains the chronological Q3-specific excerpts.
 - The complete combined Q2/Q3 implementation conversation is preserved once in
   `../q2-q3-joint-prompt-history.txt`.
 - The unchanged master DOCX is at `../original-frugaltesting-prompt-history.docx`; the complete
   extracted transcript is at `../original-prompt-history-extracted.txt`.
 
-## Pending manual evidence
-
-- A genuine workflow video was not created.
-- The live fixture can be demonstrated manually, but no recording is claimed here.
+The passing test output is the automated execution evidence. The workflow video is a separate
+manual walkthrough of the fixture and semantic pathfinder.
