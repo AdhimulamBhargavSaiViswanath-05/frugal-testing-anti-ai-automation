@@ -27,6 +27,9 @@ npm run typecheck
 npm run lint
 ```
 
+These commands run from the repository root. To reproduce using the included source copy, change
+to `02 - Source Code`, run `npm ci`, then run `npm run test:q1`.
+
 Live application:
 
 ```powershell
@@ -66,8 +69,12 @@ execution window. Uncertain dispatch is diagnosed as a failure rather than retri
 - `01 - Output/test-q1.log`
 - `01 - Output/typecheck.log`
 - `01 - Output/lint.log`
-- `02 - Source Code/` contains reproducible source, tests, configuration and baseline.
-- `04 - GenAI History/original-frugaltesting-prompt-history.docx` contains the existing document.
+- `02 - Source Code/` contains the Q1 source, test, baseline, matching `config/` path, and shared
+  package/configuration files. Its structure mirrors the repository, and `npm run test:q1` resolves
+  to the copied Q1 config.
+- `04 - GenAI History/q1-prompt-history.txt` contains the chronological Q1 transcript excerpts.
+- The unchanged master DOCX is at `../original-frugaltesting-prompt-history.docx`; the complete
+  extracted transcript is at `../original-prompt-history-extracted.txt`.
 
 ## Pending manual evidence
 

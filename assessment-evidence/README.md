@@ -25,10 +25,18 @@ Actual logs are in `validation/`.
 
 ## Prompt history
 
-The original provided Word document is included without rewriting:
+The original provided Word document is preserved as the master source:
 
-- `original-prompt-history-extracted.txt`
-- Each question's `04 - GenAI History/` folder contains the original DOCX copy.
+- `original-frugaltesting-prompt-history.docx`
+- `original-prompt-history-extracted.txt` is its complete text extraction.
+
+Each question's `04 - GenAI History/` folder now contains a separate chronological transcript
+made from relevant, verbatim excerpts of the complete extraction. The history-folder README
+records the source line ranges. The combined Q2/Q3 implementation conversation is preserved once
+in `q2-q3-joint-prompt-history.txt` and referenced from both question folders. The full DOCX and
+complete transcript are not duplicated in the question folders.
+
+The genuine continuation note for this audit is in `review-addendum.md`.
 
 The prompt-history document was compared with the actual source. The audit identified and corrected:
 
@@ -36,6 +44,8 @@ The prompt-history document was compared with the actual source. The audit ident
 - Q3 direct closed-host lookup, replaced with nested semantic lookup.
 - Q2 unsafe replay evidence, expanded to include exact request/result data.
 - Q2 and Q3 test coverage, preserved and revalidated.
+- Evidence source copies now mirror the repository's `config/`, `src/qN/`, and `tests/qN/`
+  paths so the included question test command resolves correctly.
 
 ## Scope
 

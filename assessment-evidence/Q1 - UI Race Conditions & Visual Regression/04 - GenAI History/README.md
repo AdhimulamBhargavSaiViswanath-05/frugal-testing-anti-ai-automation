@@ -1,12 +1,15 @@
 # Q1 GenAI History
 
-The original document is preserved as:
+## Files
 
-- `original-frugaltesting-prompt-history.docx`
-- `q1-and-full-project-history-extracted.txt`
+- `q1-prompt-history.txt` contains the chronological, verbatim excerpts relevant to Q1.
+- The unchanged master document is `../../original-frugaltesting-prompt-history.docx`.
+- Its complete extracted text is `../../original-prompt-history-extracted.txt`.
+- The current evidence-audit continuation is recorded once at `../../review-addendum.md`.
 
-The primary Q1 history includes the initial architecture plan, Stage 2 implementation prompts,
-the independent Q1 audit, the circuit-breaker correction, and the staged commit workflow.
+The Q1 transcript includes the original assessment and shared planning context, the Q1
+implementation conversation, Q1 audits and corrections, and the final evidence-organization
+conversation. It omits the Q2/Q3 implementation exchange.
 
-No prompt or response was rewritten. The text copy is an extracted representation of the original
-Word document.
+The excerpts are selected from master transcript lines 1-3009 and 3279-3357. Original wording
+and chronological order are retained; the line ranges refer to the complete extracted master.

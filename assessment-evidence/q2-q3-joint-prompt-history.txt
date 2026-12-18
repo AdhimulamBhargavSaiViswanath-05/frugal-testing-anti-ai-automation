@@ -1,0 +1,269 @@
+﻿URGENT: Complete Q2 and Q3 of the Frugal Testing SDE assessment in one continuous execution. I have approximately 5 minutes.
+Repository:C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation
+Q1 is completed, committed and pushed:292a0a4
+DO NOT modify Q1 or break its existing implementation.
+Q2 â€“ Cryptographic API Chaining & Idempotency Testing (4 marks)
+Implement a complete local mock API gateway and Playwright/API test.
+Requirements:
+Create a local mock gateway using the existing Express and TypeScript setup.
+Implement a booking wrapper POST endpoint.
+Extract the booking ID from the POST response.
+Implement a PUT booking update using the extracted ID.
+Generate a dynamic SHA-256 idempotency key using the raw request payload combined with a local timestamp.
+Send the authenticated PUT request with the generated key.
+Within 500 ms, resend the exact same PUT body and same idempotency key, but strip the authentication token.
+Verify the mock gateway's authentication behaviour:
+Authentication must be checked before returning a cached idempotency response.
+The unauthenticated replay must return HTTP 401.
+If a deliberately unsafe cache-first implementation is tested, demonstrate that returning HTTP 200 without authentication is a security vulnerability.
+Capture request IDs, timestamps, idempotency key, response statuses and relevant logs.
+Assert the expected results rather than simply printing responses.
+Use deterministic local mock behaviour. Do not depend on external booking services.
+Suggested files:
+src/q2/mock-server/server.ts
+src/q2/helpers/idempotency.ts
+tests/q2/q2-idempotency.spec.ts
+src/q2/README.md
+Q3 â€“ Dynamic Shadow DOM Pathfinding & Semantic Prompting (1 mark)
+Implement a small, genuine demonstration.
+Create nested Shadow DOM test fixtures with dynamically changing element IDs.
+Include a closed Shadow DOM boundary.
+IMPORTANT: Native JavaScript cannot externally traverse a genuine closed shadow root through ordinary element.shadowRoot access.
+Demonstrate this limitation honestly.
+Provide a controlled test-only instrumentation hook that registers closed roots when the test fixture creates them.
+Write a raw vanilla JavaScript string that dynamically traverses the registered nested roots and identifies the target using semantic attributes rather than changing IDs.
+Include an advanced LLM system prompt that:
+Uses accessibility mappings only.
+Permits semantic roles, aria-checked, and aria-live.
+Forbids CSS classes and absolute XPath selectors.
+Requires re-evaluation when the DOM changes.
+Avoids guessing when semantic information is unavailable.
+Add tests validating the traversal approach, closed-root limitation and system prompt restrictions.
+Suggested files:
+src/q3/fixtures/
+src/q3/helpers/shadow-pathfinder.ts
+src/q3/prompts/accessibility-system-prompt.md
+tests/q3/q3-shadow-dom.spec.ts
+src/q3/README.md
+Submission structure
+Use the existing Drive folder structure and create the corresponding local source/evidence structure:
+Q2:
+01 - Output
+02 - Source Code
+03 - Workflow Video
+04 - GenAI History
+Q3:
+01 - Output
+02 - Source Code
+03 - Workflow Video
+04 - GenAI History
+Create useful README files, execution instructions, and machine-readable test reports where practical.
+Do not fabricate screenshots, recordings, AI conversation histories, or successful execution evidence. Provide the actual prompts and source files so I can record the genuine walkthrough later.
+Final validation
+Execute:
+npm run typecheck
+npm run lint
+npm run test:q2
+npm run test:q3
+If necessary, add the missing npm scripts without breaking existing scripts.
+Then run:
+npm run test:q1
+Q1 must remain passing.
+Git
+If all validations pass:
+Stage only Q2 and Q3 implementation, tests, documentation and legitimate baseline files.
+Do not stage generated reports, traces, secrets or temporary artifacts.
+Commit with:
+feat(q2-q3): implement idempotency and shadow DOM assessment tests
+Push to origin/main.
+Verify remote synchronization and clean working tree.
+If any validation fails, DO NOT commit or push. Report the exact failure and the remaining work.
+Execution instructions
+Work autonomously; do not ask me unnecessary questions.
+Inspect existing project conventions before implementing.
+Reuse installed dependencies.
+Avoid unnecessary dependency installation.
+Do not spend time on cosmetic refactoring.
+Prioritize working implementation, genuine assertions and passing tests.
+Do not claim completion for anything that was not actually executed.
+At the end, give me a concise report:
+Q2 implementation status.
+Q3 implementation status.
+All test results.
+Commit hash and push status, if successful.
+Exact remaining manual submission tasks, especially video recordings and Drive links.
+START IMPLEMENTING NOW.
+Iâ€™ll inspect the existing Q2/Q3 configs, scripts, and current repository state, then implement only those two assignments without touching Q1.
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\package.json"
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\config\\playwright.q2.config.ts"
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\config\\playwright.q3.config.ts"
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\tsconfig.json"
+}
+
+Find files matching `src/q2/**/*`
+
+Find files matching `src/q3/**/*`
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git --no-pager status --short --branch; git rev-parse HEAD; git rev-parse origin/main
+
+Edit , , , , ,
+
+Edit , , , , , ,
+
+Edit ,
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run typecheck
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run lint
+Tool execution failed with exit code 1
+
+Edit ,
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q2
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q3
+Tool execution failed with exit code 1
+
+Edit
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q3
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node --input-type=module -e "import {SHADOW_PATHFINDER_SCRIPT as s} from './src/q3/helpers/shadow-pathfinder.ts'; console.log(JSON.stringify(s)); console.log(new Function('return '+s)())"
+
+Edit
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q3
+
+Edit ,
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git --no-pager diff -- eslint.config.mjs; git --no-pager status --short
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run typecheck
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run lint
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q2
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q3
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q1
+
+Edit , , , , , , ,
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git add -- 'config/playwright.q2.config.ts' 'config/playwright.q3.config.ts' 'src/q2/README.md' 'src/q2/helpers/idempotency.ts' 'src/q2/mock-server/server.ts' 'src/q3/README.md' 'src/q3/fixture-server/server.ts' 'src/q3/fixtures/app.js' 'src/q3/fixtures/index.html' 'src/q3/helpers/shadow-pathfinder.ts' 'src/q3/prompts/accessibility-system-prompt.md' 'tests/q2/q2-idempotency.spec.ts' 'tests/q3/q3-shadow-dom.spec.ts' 'submission/Q2' 'submission/Q3'; git --no-pager diff --cached --check; Write-Output '--- CACHED STAT ---'; git --no-pager diff --cached --stat; Write-Output '--- CACHED NAME STATUS ---'; git --no-pager diff --cached --name-status; Write-Output '--- STATUS ---'; git --no-pager status --short
+
+All required validations passed, and the staged set contains only Q2/Q3 implementation, tests, docs, configs, and submission structure. Iâ€™ll create the requested commit, then push and verify synchronization.
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git commit -m 'feat(q2-q3): implement idempotency and shadow DOM assessment tests' -m 'Co-authored-by: Copilot [223556219+Copilot@users.noreply.github.com](mailto:223556219+Copilot@users.noreply.github.com)'
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git push origin main
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; Write-Output '--- STATUS ---'; git status -sb; Write-Output '--- LOCAL HEAD ---'; git --no-pager log -1 --oneline; Write-Output '--- REMOTE HEAD ---'; git ls-remote origin refs/heads/main; Write-Output '--- SYNC ---'; git rev-parse main; git rev-parse origin/main
+
+The pushed implementation passes, but one requirement needs a final evidence-strengthening adjustment: the Q2 test should attach its exact key, timestamps, request IDs, statuses and timing to the Playwright report. Iâ€™ll add that test-only attachment, revalidate, and create a follow-up commit rather than altering Q1.
+
+Edit
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run typecheck
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run lint
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm run test:q2
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git add -- 'tests/q2/q2-idempotency.spec.ts'; git --no-pager diff --cached --check; git --no-pager diff --cached --stat; git --no-pager status --short
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git commit -m 'fix(q2): attach idempotency execution evidence' -m 'Co-authored-by: Copilot [223556219+Copilot@users.noreply.github.com](mailto:223556219+Copilot@users.noreply.github.com)'; git push origin main
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git status -sb; git --no-pager log -1 --oneline; git rev-parse main; git rev-parse origin/main
+
+## Q2 status
+
+Implemented:
+
+- Express mock booking gateway
+- POST booking wrapper with generated booking ID
+- PUT booking update using extracted ID
+- SHA-256 idempotency key from raw payload + timestamp
+- Secure authentication-before-cache behavior
+- 401 unauthenticated replay within 500 ms
+- Deliberately unsafe cache-first mode demonstrating 200 unauthenticated replay vulnerability
+- Request IDs, timestamps, key, statuses and replay timing attached as JSON evidence
+
+## Q3 status
+
+Implemented:
+
+- Nested open Shadow DOM fixture
+- Genuine closed Shadow DOM boundary
+- Honest `shadowRoot === null` limitation test
+- Controlled test-only closed-root registration hook
+- Raw vanilla JavaScript dynamic pathfinder
+- Semantic `role`, `aria-checked`, and `aria-live` targeting
+- Accessibility-only system prompt
+- Tests for traversal, closed-root limitation, and prompt restrictions
+
+## Validation
+
+- `npm run typecheck`: passed
+- `npm run lint`: passed
+- `npm run test:q2`: 2 passed
+- `npm run test:q3`: 3 passed
+- `npm run test:q1`: 3 passed
+- `git diff --cached --check`: passed before commit
+
+## Git
+
+Main implementation commit:
+
+```text
+70719f81e0b20ad26af876d5252afab4368e307d
+feat(q2-q3): implement idempotency and shadow DOM assessment tests
+```
+
+Q2 evidence follow-up commit:
+
+```text
+6ae24b1dbeb60fb182d14abb1b07b2af9a044c9f
+fix(q2): attach idempotency execution evidence
+```
+
+Both commits were pushed to `origin/main`.
+
+Final synchronization:
+
+```text
+main = 6ae24b1dbeb60fb182d14abb1b07b2af9a044c9f
+origin/main = 6ae24b1dbeb60fb182d14abb1b07b2af9a044c9f
+```
+
+`git status -sb`:
+
+```text
+## main...origin/main
+```
+
+Working tree is clean.
+
+## Remaining manual submission tasks
+
+- Record genuine Q2 workflow video.
+- Record genuine Q3 workflow video.
+- Upload the actual generated reports from `artifacts/runs/q2/` and `artifacts/runs/q3/`.
+- Add the resulting Drive links to the submission folders.
+- No screenshots, recordings, AI histories or Drive links were fabricated.

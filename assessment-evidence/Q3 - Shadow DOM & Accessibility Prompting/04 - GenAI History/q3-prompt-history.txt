@@ -1,0 +1,1188 @@
+﻿I am working on a Frugal Testing SDE assessment focused on AI-assisted software engineering and advanced automation testing.
+Repository: frugal-testing-anti-ai-automation
+Before implementing any test, I want you to inspect the existing repository and prepare a clean, structured implementation plan.
+Assessment scope
+There are three compulsory technical tasks:
+Q1 â€“ UI Race Conditions & Multi-Modal Visual Regressions
+Simulate delayed product-list API responses using randomized 3â€“6 second latency.
+Verify asynchronous loading states using custom DOM polling, including aria-busy and skeleton transitions.
+Reproduce rapid double-click interactions on a product size selector.
+Handle transient element detachment or click interception using a bounded retry/circuit-breaker strategy.
+Add an item to the cart.
+Intercept and corrupt a quantity-update API response.
+Capture the exact injected payload, UI reaction, logs and assertions.
+Q2 â€“ Cryptographic API Chaining & Idempotency Testing
+Create a booking through a POST request.
+Extract the generated booking ID.
+Update it using PUT.
+Generate a dynamic SHA-256-based idempotency key using the raw request payload and a timestamp.
+Resubmit the same request with the same key but without the authentication token within 500 ms.
+Verify that authentication is enforced before returning an idempotency-cache response.
+Report an unsafe unauthenticated replay as a security vulnerability.
+Q3 â€“ Dynamic Shadow DOM Pathfinding & Semantic Prompting
+Develop JavaScript for dynamic traversal of nested Shadow DOM structures.
+Account for changing element IDs.
+Explain and respect the browser limitation that genuine closed Shadow DOM roots cannot be externally traversed without application-provided access or test instrumentation.
+Prepare an advanced LLM system prompt that relies on accessibility semantics such as roles, aria-checked and aria-live, rather than CSS classes or absolute XPath.
+Your responsibilities in this first stage
+Inspect the repository, current files, Git status and existing configuration.
+Recommend a suitable Node.js-based technology stack for these tasks.
+Propose a maintainable folder structure separating Q1, Q2 and Q3.
+Include separate locations for source code, tests, execution outputs and GenAI prompt history.
+Recommend the required npm dependencies and explain their purpose.
+Plan how the Q1 and Q2 local test environments or mock servers should work.
+Plan how genuine execution evidence, logs, screenshots and test results will be captured.
+Ensure that secrets, .env files, node_modules and generated temporary files are excluded through .gitignore.
+Important restrictions
+Do not implement the actual questions yet.
+Do not claim that any test has passed.
+Do not invent execution results or evidence.
+Do not use arbitrary fixed sleeps when a proper asynchronous polling or event-based strategy is appropriate.
+Do not silently ignore failed assertions.
+Do not claim that ordinary JavaScript can pierce genuine closed Shadow DOM.
+Keep the implementation understandable, modular and reproducible.
+Do not overwrite existing files without first inspecting them.
+Expected response
+First provide:
+Repository inspection findings.
+Recommended technology stack.
+Proposed project structure.
+Dependency list.
+Implementation sequence for Q1, Q2 and Q3.
+Risks, limitations and evidence strategy.
+Wait for my approval before making implementation changes.
+Iâ€™ll inspect the repositoryâ€™s tracked files, Git state, configuration, and existing README before proposing any structure or dependencies.
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\README.md"
+}
+
+Find files matching `**/*`
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; Write-Output '--- ROOT ---'; Get-Location; Write-Output '--- GIT ROOT ---'; git rev-parse --show-toplevel; Write-Output '--- STATUS ---'; git --no-pager status --short --branch; Write-Output '--- TRACKED ---'; git --no-pager ls-files; Write-Output '--- DIFF ---'; git --no-pager diff --stat; git --no-pager diff --cached --stat
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\.gitignore"
+}
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; Write-Output '--- REMOTES ---'; git remote -v; Write-Output '--- HEAD ---'; git --no-pager log -5 --oneline --decorate; Write-Output '--- HEAD TREE ---'; git --no-pager ls-tree -r --name-only HEAD; Write-Output '--- CONFIG FILES ---'; Get-ChildItem -Force -Recurse -File | Where-Object { $_.Name -match '(package\.json|package-lock\.json|playwright\.config|jest\.config|vitest\.config|tsconfig|eslint|prettier|\.env)' } | ForEach-Object FullName
+
+## 1. Repository inspection findings
+
+- Repository root: `C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation`
+- Git status is clean.
+- Current branch: `main`
+- `main` is aligned with `origin/main`.
+- Initial commit: `e5314aa`.
+- Only two files are tracked:
+  - `README.md` â€” minimal project description.
+  - `.gitignore` â€” generic Node-oriented template.
+- No `package.json`, package lock, source code, test files, Playwright configuration, TypeScript configuration, `.env.example`, mock server, or existing application was found.
+- Existing `.gitignore` already excludes:
+  - `node_modules/`
+  - `.env` and `.env.*`, while allowing `.env.example`
+  - logs, coverage, npm caches, and several framework build directories
+- It does not yet exclude Playwright-specific generated output such as:
+  - `test-results/`
+  - `playwright-report/`
+  - `blob-report/`
+  - `artifacts/`
+  - trace or temporary evidence files
+- No test has been run and no execution evidence currently exists.
+
+## 2. Recommended technology stack
+
+- **Node.js 22 LTS**
+- **npm** for dependency and script management
+- **TypeScript**
+- **Playwright Test**
+  - Browser UI automation
+  - API request fixture
+  - Screenshots, traces, videos, HTML/JSON reports
+  - Browser-specific Shadow DOM testing
+- **Express**
+  - Local UI/static server
+  - Q1 product/cart API mock
+  - Q2 booking/idempotency API mock
+- **Zod**
+  - Validate request and response payload schemas
+- **Pino**
+  - Structured JSON logs from mock servers
+- **dotenv**
+  - Local environment configuration without committing secrets
+- **tsx**
+  - Run TypeScript server and utility scripts directly
+- **ESLint + typescript-eslint + Prettier**
+  - Static checks and consistent formatting
+- **Built-in `node:crypto`**
+  - SHA-256 idempotency key generation, avoiding another dependency
+
+Node.js 22 is preferable because it provides a supported LTS runtime and modern built-in APIs. The browser test suite should use Chromium initially; Firefox/WebKit can be added later if cross-browser evidence is required.
+
+## 3. Proposed project structure
+
+```text
+frugal-testing-anti-ai-automation/
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ q1/
+â”‚   â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”‚   â”œâ”€â”€ index.html
+â”‚   â”‚   â”‚   â”œâ”€â”€ app.ts
+â”‚   â”‚   â”‚   â””â”€â”€ styles.css
+â”‚   â”‚   â”œâ”€â”€ mock-server/
+â”‚   â”‚   â”‚   â”œâ”€â”€ server.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ products.ts
+â”‚   â”‚   â”‚   â””â”€â”€ cart.ts
+â”‚   â”‚   â””â”€â”€ helpers/
+â”‚   â”‚       â”œâ”€â”€ dom-polling.ts
+â”‚   â”‚       â””â”€â”€ retry-circuit-breaker.ts
+â”‚   â”œâ”€â”€ q2/
+â”‚   â”‚   â”œâ”€â”€ mock-server/
+â”‚   â”‚   â”‚   â”œâ”€â”€ server.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ auth.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ bookings.ts
+â”‚   â”‚   â”‚   â””â”€â”€ idempotency.ts
+â”‚   â”‚   â””â”€â”€ helpers/
+â”‚   â”‚       â”œâ”€â”€ raw-payload.ts
+â”‚   â”‚       â””â”€â”€ idempotency-key.ts
+â”‚   â””â”€â”€ q3/
+â”‚       â”œâ”€â”€ shadow-dom/
+â”‚       â”‚   â””â”€â”€ traversal.ts
+â”‚       â””â”€â”€ fixtures/
+â”‚           â””â”€â”€ nested-shadow-fixture.html
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ q1/
+â”‚   â”‚   â””â”€â”€ ui-race-regression.spec.ts
+â”‚   â”œâ”€â”€ q2/
+â”‚   â”‚   â””â”€â”€ booking-idempotency.spec.ts
+â”‚   â””â”€â”€ q3/
+â”‚       â””â”€â”€ shadow-dom-traversal.spec.ts
+â”œâ”€â”€ config/
+â”‚   â”œâ”€â”€ playwright.config.ts
+â”‚   â””â”€â”€ env/
+â”‚       â””â”€â”€ .env.example
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ run-q1.ts
+â”‚   â”œâ”€â”€ run-q2.ts
+â”‚   â””â”€â”€ run-q3.ts
+â”œâ”€â”€ prompts/
+â”‚   â””â”€â”€ q3/
+â”‚       â”œâ”€â”€ system.md
+â”‚       â””â”€â”€ history/
+â”œâ”€â”€ artifacts/
+â”‚   â””â”€â”€ runs/
+â”‚       â””â”€â”€ .gitkeep
+â”œâ”€â”€ package.json
+â”œâ”€â”€ package-lock.json
+â”œâ”€â”€ tsconfig.json
+â”œâ”€â”€ eslint.config.mjs
+â””â”€â”€ prettier.config.mjs
+```
+
+`artifacts/runs/<run-id>/` should contain generated evidence and be ignored by Git. Prompt history should remain source-controlled, while generated prompt/response executions belong under `artifacts`.
+
+## 4. Dependency list
+
+### Runtime dependencies
+
+- `express` â€” local UI/API mock server
+- `dotenv` â€” load `.env` configuration
+- `zod` â€” request, response, and evidence schema validation
+- `pino` â€” structured server and test logs
+
+### Development dependencies
+
+- `@playwright/test` â€” UI, API, trace, screenshot, and report support
+- `typescript` â€” TypeScript compilation and checking
+- `tsx` â€” execute TypeScript scripts and servers
+- `@types/node` â€” Node.js type definitions
+- `@types/express` â€” Express type definitions
+- `eslint` â€” linting
+- `typescript-eslint` â€” TypeScript-aware ESLint rules
+- `@eslint/js` â€” recommended JavaScript rules
+- `prettier` â€” formatting
+- `pino-pretty` â€” human-readable local log output
+
+No external hashing package is necessary; `node:crypto` can create SHA-256 keys.
+
+## 5. Implementation sequence
+
+### Q1 â€” UI race conditions and visual regressions
+
+1. Create the Q1 local Express server and static UI.
+2. Add `/api/products` with randomized 3â€“6 second latency.
+   - The delay is generated by the server, not by a test-side fixed sleep.
+   - An optional deterministic seed can reproduce a sequence while preserving randomized behavior.
+3. Implement UI states:
+   - Initial skeletons
+   - `aria-busy="true"` while loading
+   - Skeleton-to-list transition
+   - `aria-busy="false"` after completion
+4. Add a custom bounded DOM polling helper.
+   - Prefer `MutationObserver` or `requestAnimationFrame` polling.
+   - Use a bounded timeout and explicit failure when the target state is not reached.
+5. Add a rapid double-click interaction for the size selector.
+6. Add a bounded retry/circuit-breaker helper for known transient detach/interception errors.
+   - Retry only selected transient errors.
+   - Stop after a fixed attempt count.
+   - Preserve and rethrow the final error.
+7. Intercept the quantity-update API response.
+   - Capture the exact request payload.
+   - Replace the response with a controlled malformed or inconsistent payload.
+   - Capture the UI reaction and associated logs.
+8. Add assertions and evidence attachment.
+
+### Q2 â€” Cryptographic API chaining and idempotency
+
+1. Create the Q2 mock server with:
+   - `POST /bookings`
+   - `PUT /bookings/:id`
+   - Auth middleware
+   - Idempotency cache
+2. Run the POST request and extract the generated booking ID.
+3. Run the PUT request using that ID.
+4. Generate the idempotency key using:
+   - Raw request payload bytes
+   - Timestamp
+   - SHA-256
+5. Resubmit the same request and key within 500 ms without the auth token.
+6. Make authentication execute before idempotency-cache lookup.
+7. Assert:
+   - Missing authentication returns `401` or `403`.
+   - No cached response is returned before authentication.
+   - Replay timing is no greater than 500 ms.
+8. If a 2xx cached response is returned without authentication:
+   - Mark the test as a security failure.
+   - Capture the status, body, key, timing, and auth presence.
+   - Report it as an unsafe unauthenticated replay vulnerability.
+
+For a reproducible local demonstration, the server can have a `secure` mode and an intentionally unsafe `unsafe-replay` mode. The unsafe mode should only be used to generate vulnerability evidence, not to claim a passing security test.
+
+### Q3 â€” Shadow DOM and semantic prompting
+
+1. Create a fixture containing nested open Shadow DOM roots.
+2. Implement a traversal helper that:
+   - Recursively follows `shadowRoot`
+   - Handles dynamically changing element IDs
+   - Uses semantic roles and ARIA state rather than IDs or CSS classes
+3. Add tests for nested open roots and changing IDs.
+4. Explicitly document that genuine closed Shadow DOM roots cannot be traversed by ordinary JavaScript.
+   - Closed roots require application-provided access, a test hook, or test instrumentation.
+5. Create the advanced system prompt with instructions to:
+   - Prefer role and accessible-name lookup
+   - Use `aria-checked` and `aria-live`
+   - Avoid CSS classes and absolute XPath
+   - Stop and report inaccessible closed roots instead of guessing
+6. Store prompt versions in `prompts/q3/history/`.
+
+## 6. Risks, limitations, and evidence strategy
+
+### Risks and limitations
+
+- The repository currently contains no application or API to test, so Q1 and Q2 will initially require local mock implementations.
+- A real target URL or target application would be necessary for testing the actual Frugal Testing deployment.
+- Random 3â€“6 second Q1 latency makes test runtime longer and less deterministic.
+  - A seeded random sequence can improve reproducibility.
+- Corrupted quantity responses depend on the UI having a defined malformed-response reaction.
+- Q2 vulnerability evidence is only meaningful when run against the intended target or a deliberately unsafe local fixture.
+- Ordinary JavaScript cannot pierce genuine closed Shadow DOM roots.
+  - A test-only hook or application-provided access is mandatory.
+- Accessibility semantics can be imperfect if the application does not expose stable roles or accessible names.
+
+### Evidence capture
+
+Each run should create:
+
+```text
+artifacts/runs/<run-id>/
+â”œâ”€â”€ manifest.json
+â”œâ”€â”€ q1/
+â”‚   â”œâ”€â”€ logs/
+â”‚   â”œâ”€â”€ screenshots/
+â”‚   â”œâ”€â”€ traces/
+â”‚   â””â”€â”€ injected-payload.json
+â”œâ”€â”€ q2/
+â”‚   â”œâ”€â”€ logs/
+â”‚   â”œâ”€â”€ raw-payload.json
+â”‚   â”œâ”€â”€ idempotency-key.json
+â”‚   â””â”€â”€ replay-response.json
+â””â”€â”€ q3/
+    â”œâ”€â”€ traversal-results.json
+    â””â”€â”€ prompt-history/
+```
+
+The manifest should record:
+
+- Run timestamp
+- Test name and run ID
+- Node.js, Playwright, browser, and OS versions
+- Environment mode
+- Pass/fail status
+- Evidence file paths
+- Relevant assertion messages
+
+For Q1, capture:
+
+- Exact corrupted response payload
+- Request and response timing
+- `aria-busy` and skeleton states
+- UI reaction
+- Browser console and page errors
+- Screenshots for loading and post-corruption states
+
+For Q2, capture:
+
+- Exact raw request payload
+- Timestamp
+- Generated SHA-256 key
+- Authorization presence, with token values redacted
+- Replay elapsed time
+- Response status and body
+- Cache-hit indicator if available
+
+For Q3, capture:
+
+- Traversal path
+- Resolved semantic role/name/state
+- Prompt version
+- Closed-root limitation or test-instrumentation details
+
+The test suite should use Playwright HTML/JSON reports and retain traces/screenshots on failure. Failed assertions must remain failures; retry helpers must not swallow or convert failures into success.
+
+### `.gitignore` additions recommended
+
+- `artifacts/`
+- `test-results/`
+- `playwright-report/`
+- `blob-report/`
+- `*.trace`
+- `*.tmp`
+- `.tmp/`
+- `*.har`
+- `*.zip`
+
+Keep `.env.example` tracked. Do not commit auth tokens, booking credentials, or real target secrets.
+
+No implementation changes have been made. Awaiting your approval before creating files or tests.
+Your repository inspection and proposed architecture are good. Before implementation, revise the plan with the following assessment-specific corrections.
+Keep the existing Node.js 24.24.0 runtime. Do not recommend downgrading unless an actual compatibility problem is demonstrated.
+Q1 â€“ Network interception:
+Use Playwright's network routing to intercept the product-list API response.
+Introduce a randomized 3â€“6 second delay in the intercepted response.
+Record the selected delay and request/response timing.
+Verify both aria-busy="true" and the skeleton state, followed by aria-busy="false" and skeleton removal.
+Use custom bounded asynchronous DOM-state polling.
+Q1 â€“ Race condition:
+Trigger two rapid size-selector clicks within 100 ms after the skeleton disappears.
+Record the measured interval.
+Re-query elements when required.
+Implement a bounded retry/circuit-breaker strategy for relevant transient DOM detach or click-interception failures.
+Explain the difference between Selenium stale-element exceptions and Playwright locator behaviour. Do not falsely claim Playwright throws the same exception.
+Q1 â€“ Corrupted API response and visual evidence:
+Intercept the quantity-update API response.
+Inject a controlled malformed or inconsistent response.
+Preserve the exact injected response payload as evidence.
+Verify the application's actual reaction through DOM assertions, error messages, console/page errors and screenshots.
+Include a visual regression comparison or screenshot-based assertion with a documented baseline.
+Do not assume the application has an error boundary; implement and test an explicit expected fallback behaviour.
+Q2 â€“ Idempotency:
+Generate one SHA-256 key using the raw request payload and local timestamp.
+Reuse that exact key and exact body for the second request.
+Remove only the authentication token from the replay.
+Measure and assert that the replay occurs within 500 ms.
+Ensure the secure mock server authenticates before checking the idempotency cache.
+Clearly distinguish a secure expected 401/403 result from an intentionally unsafe replay returning 2xx.
+Never expose actual credentials in logs or evidence.
+Q3 â€“ Shadow DOM:
+Include nested open Shadow DOM traversal.
+Separately implement a controlled test-only instrumentation approach for nested closed Shadow DOM roots.
+Explain that ordinary external JavaScript cannot traverse a genuine closed root without such access.
+Avoid relying on dynamic element IDs, CSS classes or absolute XPath.
+Make the semantic accessibility system prompt a separately saved deliverable.
+Evidence and evaluation:
+Each question must have independently runnable tests and clear commands.
+Preserve genuine execution logs, screenshots, payloads and reports.
+Do not fabricate passing results or suppress failed assertions.
+Keep source code and prompt history available for inspection.
+Clearly document the difference between a local mock demonstration and testing a real production application.
+Do not create or modify files yet. Return the revised implementation plan and explicitly map each assessment requirement to its planned implementation and evidence artifact. Wait for my approval.
+## Repository inspection findings
+
+- Repository: `C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation`
+- Git status is clean.
+- Current branch is `main`, aligned with `origin/main`.
+- Initial commit: `e5314aa`.
+- Existing tracked files:
+  - `README.md`
+  - `.gitignore`
+- No `package.json`, lockfile, source code, test suite, Playwright configuration, TypeScript configuration, `.env.example`, mock server or application exists.
+- Existing `.gitignore` already excludes `node_modules/`, `.env`, `.env.*`, logs and coverage.
+- Additional generated-output exclusions will be required for Playwright reports, traces, screenshots and run artifacts.
+
+No files will be created or modified at this stage.
+
+---
+
+## Revised technology stack
+
+- **Node.js 24.24.0**, retained exactly as requested.
+  - No downgrade is proposed.
+  - Compatibility will only be reconsidered if an actual dependency or runtime failure is demonstrated.
+- **npm**
+- **TypeScript**
+- **Playwright Test**
+  - Browser automation
+  - Network routing/interception
+  - API requests
+  - Screenshots, traces and reports
+- **Express**
+  - Q1 UI/API mock
+  - Q2 booking/idempotency mock
+- **Zod**
+  - Request, response and evidence schema validation
+- **Pino**
+  - Structured server/test logs
+- **dotenv**
+  - Local environment configuration
+- **tsx**
+  - Execute TypeScript server and utility scripts
+- **ESLint, typescript-eslint and Prettier**
+  - Static checking and formatting
+- **Built-in `node:crypto`**
+  - SHA-256 generation without another dependency
+
+Chromium will be the initial browser. Firefox and WebKit may be added later if cross-browser coverage is requested.
+
+---
+
+## Proposed project structure
+
+```text
+frugal-testing-anti-ai-automation/
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ q1/
+â”‚   â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”‚   â”œâ”€â”€ index.html
+â”‚   â”‚   â”‚   â”œâ”€â”€ app.ts
+â”‚   â”‚   â”‚   â””â”€â”€ styles.css
+â”‚   â”‚   â”œâ”€â”€ mock-server/
+â”‚   â”‚   â”‚   â”œâ”€â”€ server.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ products.ts
+â”‚   â”‚   â”‚   â””â”€â”€ cart.ts
+â”‚   â”‚   â””â”€â”€ helpers/
+â”‚   â”‚       â”œâ”€â”€ dom-polling.ts
+â”‚   â”‚       â””â”€â”€ retry-circuit-breaker.ts
+â”‚   â”œâ”€â”€ q2/
+â”‚   â”‚   â”œâ”€â”€ mock-server/
+â”‚   â”‚   â”‚   â”œâ”€â”€ server.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ auth.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ bookings.ts
+â”‚   â”‚   â”‚   â””â”€â”€ idempotency.ts
+â”‚   â”‚   â””â”€â”€ helpers/
+â”‚   â”‚       â”œâ”€â”€ raw-payload.ts
+â”‚   â”‚       â””â”€â”€ idempotency-key.ts
+â”‚   â””â”€â”€ q3/
+â”‚       â”œâ”€â”€ shadow-dom/
+â”‚       â”‚   â””â”€â”€ traversal.ts
+â”‚       â”œâ”€â”€ test-instrumentation/
+â”‚       â”‚   â””â”€â”€ closed-root-access.ts
+â”‚       â””â”€â”€ fixtures/
+â”‚           â””â”€â”€ nested-shadow-fixture.html
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ q1/
+â”‚   â”‚   â”œâ”€â”€ ui-race-regression.spec.ts
+â”‚   â”‚   â””â”€â”€ baselines/
+â”‚   â”‚       â””â”€â”€ README.md
+â”‚   â”œâ”€â”€ q2/
+â”‚   â”‚   â”œâ”€â”€ secure-idempotency.spec.ts
+â”‚   â”‚   â””â”€â”€ unsafe-replay-evidence.spec.ts
+â”‚   â””â”€â”€ q3/
+â”‚       â””â”€â”€ shadow-dom-traversal.spec.ts
+â”œâ”€â”€ config/
+â”‚   â”œâ”€â”€ playwright.q1.config.ts
+â”‚   â”œâ”€â”€ playwright.q2.config.ts
+â”‚   â”œâ”€â”€ playwright.q3.config.ts
+â”‚   â””â”€â”€ env/
+â”‚       â””â”€â”€ .env.example
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ start-q1-server.ts
+â”‚   â”œâ”€â”€ start-q2-server.ts
+â”‚   â””â”€â”€ start-q3-fixture.ts
+â”œâ”€â”€ prompts/
+â”‚   â””â”€â”€ q3/
+â”‚       â”œâ”€â”€ system.prompt.md
+â”‚       â””â”€â”€ history/
+â”œâ”€â”€ artifacts/
+â”‚   â””â”€â”€ runs/
+â”œâ”€â”€ package.json
+â”œâ”€â”€ package-lock.json
+â”œâ”€â”€ tsconfig.json
+â”œâ”€â”€ eslint.config.mjs
+â””â”€â”€ prettier.config.mjs
+```
+
+The proposed commands are:
+
+```text
+npm run test:q1
+npm run test:q2
+npm run test:q3
+npm run typecheck
+npm run lint
+```
+
+Each question will start its own local server or fixture through its Playwright configuration.
+
+---
+
+## Dependencies and purpose
+
+### Runtime dependencies
+
+- `express` â€” Q1/Q2 local servers
+- `dotenv` â€” environment configuration
+- `zod` â€” request, response and evidence validation
+- `pino` â€” structured logs
+- `pino-pretty` â€” readable local logs
+
+### Development dependencies
+
+- `@playwright/test` â€” browser, network routing, API and report support
+- `typescript`
+- `tsx`
+- `@types/node`
+- `@types/express`
+- `eslint`
+- `typescript-eslint`
+- `@eslint/js`
+- `prettier`
+
+No external SHA-256 package is needed.
+
+---
+
+## Implementation sequence
+
+### Q1 â€” Product-list interception and loading states
+
+1. Create the Q1 local UI and API server.
+2. Use Playwright routing:
+
+   ```text
+   page.route("**/api/products", handler)
+   ```
+
+3. In the route handler:
+   - Fetch the original response.
+   - Select a random delay between 3 and 6 seconds.
+   - Await that required delay.
+   - Fulfill the intercepted response.
+   - Record selected delay, route start, route fulfillment and browser response timing.
+
+4. Implement a custom bounded DOM-state poller:
+   - Use `MutationObserver` for state changes.
+   - Use a bounded timeout for failure.
+   - Do not use arbitrary test-side sleeps.
+   - Poll only as a fallback where event observation is insufficient.
+
+5. Assert the sequence:
+   - `aria-busy="true"`
+   - Skeleton visible
+   - `aria-busy="false"`
+   - Skeleton removed
+
+6. Capture the exact state timestamps and poller result.
+
+### Q1 â€” Rapid size-selector race
+
+1. Wait until the skeleton-removal state is observed.
+2. Obtain the size-selector locator and re-query it before each click.
+3. Trigger two real locator clicks.
+4. Capture browser click-event timestamps.
+5. Assert:
+   - Both clicks occur within 100 ms of skeleton removal.
+   - The measured interval between clicks is no more than 100 ms.
+6. Preserve:
+   - `skeletonRemovedAt`
+   - `firstClickAt`
+   - `secondClickAt`
+   - `firstDeltaMs`
+   - `secondDeltaMs`
+   - `clickIntervalMs`
+
+The bounded retry/circuit-breaker will retry only known transient failures, such as:
+
+- Element is detached
+- Element is no longer attached
+- Pointer events are intercepted
+- Element becomes unstable during the action
+
+It will stop after a fixed attempt count and rethrow the final failure.
+
+#### Selenium versus Playwright
+
+- Selenium `findElement()` commonly returns a WebElement handle. If that DOM node is detached, subsequent actions can raise a stale-element exception.
+- Playwright locators are lazy selector descriptions. They re-resolve the target for each action and automatically wait for actionability.
+- Playwright does not throw the same Selenium stale-element exception merely because a prior element handle was detached.
+- Playwright can still fail with bounded `TimeoutError`/actionability errors when a target repeatedly detaches or is intercepted.
+- The retry/circuit-breaker therefore handles Playwright's relevant timeout/actionability messages, not a falsely claimed Selenium exception.
+
+### Q1 â€” Corrupted quantity response
+
+1. Route `**/api/cart/quantity`.
+2. Fetch the original response where useful.
+3. Replace it with a controlled malformed or inconsistent response.
+4. Preserve the exact injected response payload as evidence.
+5. Assert the application's explicit fallback behavior:
+   - The previous quantity remains displayed.
+   - A visible inline alert says `Unable to update quantity`.
+   - The page does not crash.
+   - No unhandled page error occurs.
+6. Capture:
+   - DOM assertions
+   - Inline error text
+   - Browser console messages
+   - Page errors
+   - Before/after screenshots
+   - Exact injected payload
+
+The local mock UI will implement this fallback explicitly. The test will not assume that an error boundary exists.
+
+For a real production application, the expected fallback behavior must be documented separately. If the real application lacks that behavior, the test must fail rather than being changed to accept the absence.
+
+### Q1 â€” Visual regression evidence
+
+- Store the approved baseline under:
+
+  ```text
+  tests/q1/baselines/
+  ```
+
+- Use Playwright `toHaveScreenshot()` for the fallback state.
+- Document:
+  - Baseline viewport
+  - Browser
+  - Screenshot purpose
+  - Approved update procedure
+- Preserve actual screenshots in:
+
+  ```text
+  artifacts/runs/<run-id>/q1/screenshots/
+  ```
+
+A baseline will not be generated or approved until implementation is approved.
+
+---
+
+### Q2 â€” Secure booking/idempotency mock
+
+The Q2 server will expose:
+
+- `POST /bookings`
+- `PUT /bookings/:id`
+- Authentication middleware
+- An in-memory idempotency cache
+
+The secure server will execute authentication before checking the idempotency cache.
+
+#### Request chaining
+
+1. Send `POST /bookings`.
+2. Extract the generated booking ID.
+3. Send `PUT /bookings/:id`.
+4. Generate one dynamic key:
+   - Raw request payload bytes
+   - Local timestamp
+   - SHA-256
+5. Reuse the exact key and exact body for the replay.
+6. Remove only the authentication token from the replay.
+7. Measure replay timing from the original response to replay start.
+8. Assert replay start is within 500 ms.
+
+The key algorithm will be documented and fixed:
+
+```text
+SHA256(rawPayloadBytes + "\0" + timestamp)
+```
+
+The exact timestamp, raw body and generated key will be preserved.
+
+#### Secure and unsafe modes
+
+- **Secure mode**
+  - Authentication runs before cache lookup.
+  - Missing authentication is expected to return `401` or `403`.
+  - The test asserts the secure result.
+
+- **Unsafe replay mode**
+  - A deliberate cache-before-auth implementation is used only to demonstrate vulnerability.
+  - A `2xx` unauthenticated replay is reported as a security vulnerability.
+  - The test fails with a vulnerability-specific assertion and preserves evidence.
+
+The unsafe mode is not a passing secure test.
+
+Credentials will never be written to logs or evidence. Logs will contain only:
+
+- Authentication presence
+- Authentication scheme
+- Redacted authorization marker
+
+---
+
+### Q3 â€” Open and closed Shadow DOM
+
+#### Open Shadow DOM
+
+- Create a nested open-Shadow-DOM fixture.
+- Traverse `shadowRoot` recursively.
+- Resolve elements through semantic roles and accessible names.
+- Use `aria-checked` and `aria-live` where applicable.
+- Avoid dynamic element IDs, CSS classes and absolute XPath.
+
+#### Controlled closed-root instrumentation
+
+A separate test-only instrumentation module will expose the closed roots through an application-provided test hook:
+
+```text
+window.__FRUGAL_TEST_SHADOW_ACCESS__
+```
+
+This is test instrumentation, not ordinary external JavaScript traversal.
+
+The plan will explicitly document:
+
+- Genuine closed Shadow DOM roots cannot be traversed by ordinary external JavaScript.
+- A test hook, application-provided access or test instrumentation is required.
+- The instrumentation is only valid for controlled test fixtures.
+- It must not be represented as a browser bypass.
+
+#### Semantic prompt deliverable
+
+The advanced system prompt will be saved separately as:
+
+```text
+prompts/q3/system.prompt.md
+```
+
+Prompt revisions will be retained under:
+
+```text
+prompts/q3/history/
+```
+
+The prompt will require:
+
+- Role and accessible-name lookup
+- `aria-checked` and `aria-live`
+- No CSS classes
+- No absolute XPath
+- Explicit failure when a closed root lacks authorized instrumentation
+
+---
+
+## Evidence strategy
+
+Each run will create:
+
+```text
+artifacts/runs/<run-id>/
+â”œâ”€â”€ manifest.json
+â”œâ”€â”€ q1/
+â”‚   â”œâ”€â”€ logs/
+â”‚   â”œâ”€â”€ screenshots/
+â”‚   â”œâ”€â”€ traces/
+â”‚   â”œâ”€â”€ product-delay.json
+â”‚   â”œâ”€â”€ dom-state.json
+â”‚   â”œâ”€â”€ race-measurement.json
+â”‚   â””â”€â”€ quantity-injected-response.json
+â”œâ”€â”€ q2/
+â”‚   â”œâ”€â”€ logs/
+â”‚   â”œâ”€â”€ raw-request-payload.txt
+â”‚   â”œâ”€â”€ idempotency-key.json
+â”‚   â”œâ”€â”€ replay-request.json
+â”‚   â”œâ”€â”€ replay-response.json
+â”‚   â””â”€â”€ timing.json
+â””â”€â”€ q3/
+    â”œâ”€â”€ open-shadow-traversal.json
+    â”œâ”€â”€ closed-shadow-instrumentation.json
+    â”œâ”€â”€ prompt-version.txt
+    â””â”€â”€ report/
+```
+
+The manifest will contain:
+
+- Run ID and timestamp
+- Node, Playwright, browser and OS versions
+- Test mode
+- Pass/fail status
+- Assertion summaries
+- Evidence paths
+
+Evidence capture will use Playwright reports, traces and test attachments. Test cleanup or evidence capture will rethrow failures; failed assertions will never be suppressed.
+
+---
+
+## Requirement-to-implementation/evidence mapping
+
+| Assessment requirement | Planned implementation | Evidence artifact |
+|---|---|---|
+| Keep Node.js 24.24.0 | Set package engine/runtime to 24.24.0; no downgrade | `manifest.json` runtime version |
+| Q1 product-list route interception | Playwright `page.route()` intercepts product API | `q1/product-delay.json` |
+| Random 3â€“6 second delay | Random delay selected inside route handler | Selected delay and route timestamps |
+| Record delay and timing | Capture route start, fulfillment and browser response timing | `q1/product-delay.json` |
+| Verify `aria-busy=true` | Custom bounded DOM-state poller | `q1/dom-state.json` |
+| Verify skeleton state | Assert skeleton visible while busy | DOM-state timestamps/screenshots |
+| Verify `aria-busy=false` and removal | Assert final busy state and skeleton removal | `q1/dom-state.json` |
+| Custom bounded async polling | MutationObserver plus bounded timeout | Source: `dom-polling.ts` |
+| Two rapid size clicks after skeleton removal | Two real locator clicks with browser event timestamps | `q1/race-measurement.json` |
+| 100 ms requirement | Assert both click deltas and click interval | `q1/race-measurement.json` |
+| Re-query elements | Recreate/re-resolve locator before each click | Source: Q1 test |
+| Bounded retry/circuit-breaker | Retry only known transient detach/interception errors | Source helper and failure logs |
+| Selenium versus Playwright distinction | Document lazy locator re-resolution and no Selenium stale exception claim | Plan/source comments |
+| Quantity response interception | Route and fulfill controlled malformed response | `q1/quantity-injected-response.json` |
+| Exact injected payload | Preserve raw response body | Exact payload JSON |
+| Actual UI reaction | Explicit DOM assertions and fallback behavior | `q1/dom-state.json` |
+| Error messages and console/page errors | Capture inline alert, console and page errors | `q1/logs/` |
+| Screenshots | Capture before, malformed-response and fallback states | `q1/screenshots/` |
+| Visual regression | Playwright `toHaveScreenshot()` with documented baseline | `tests/q1/baselines/` and actual screenshot |
+| Explicit fallback behavior | Local UI preserves quantity and shows inline alert | Q1 test and source |
+| Q2 POST booking | API request and booking-ID extraction | `q2/raw-request-payload.txt` |
+| Q2 PUT update | PUT uses extracted ID | `q2/replay-request.json` |
+| Dynamic SHA-256 key | Raw payload plus local timestamp | `q2/idempotency-key.json` |
+| Exact key/body reuse | Store and reuse exact values | Request evidence |
+| Remove only auth token | Replay changes only authorization header | `q2/replay-request.json` |
+| Replay within 500 ms | Assert start delta and round-trip timing | `q2/timing.json` |
+| Auth before cache | Secure middleware order | Server source and secure test |
+| Secure expected 401/403 | Assert secure missing-auth result | Secure test report |
+| Unsafe replay report | Dedicated unsafe-mode vulnerability test | Failure report and response evidence |
+| Never expose credentials | Redact authorization and use fake/mock credentials | Redacted logs/evidence |
+| Nested open Shadow DOM | Recursive `shadowRoot` traversal | `q3/open-shadow-traversal.json` |
+| Changing IDs | Semantic role/name lookup only | Q3 source/test |
+| Closed Shadow DOM limitation | Document browser limitation and required instrumentation | Q3 documentation |
+| Controlled closed-root instrumentation | Separate test-only access hook | `q3/closed-shadow-instrumentation.json` |
+| Semantic prompt | Save system prompt separately | `prompts/q3/system.prompt.md` |
+| Prompt history | Versioned prompt history | `prompts/q3/history/` |
+| Independent runnable tests | Separate Q1/Q2/Q3 configs and npm commands | `package.json` scripts |
+| Genuine execution evidence | Playwright reports, traces, logs, screenshots and payloads | `artifacts/runs/<run-id>/` |
+| Local mock versus real app | Clearly label local demonstrations and production testing requirements | README and evidence manifest |
+| Secrets/generated files excluded | `.gitignore` additions for artifacts, reports, traces, temp files and secrets | `.gitignore` |
+
+No implementation changes have been made. Awaiting your approval before creating files or tests.
+The revised architecture is approved.
+Now implement Stage 1: Project Foundation and Tooling Setup.
+Objective
+Prepare the repository for the three independent automation assignments without implementing their actual business logic yet.
+Tasks
+Create the approved directory structure for Q1, Q2 and Q3.
+Initialize package.json with:
+TypeScript
+Playwright Test
+Express
+Zod
+Pino
+dotenv
+tsx
+ESLint
+Prettier
+Retain Node.js 24.24.0. Do not downgrade.
+Configure TypeScript with strict type checking.
+Configure ESLint and Prettier.
+Configure separate Playwright configurations for Q1, Q2 and Q3.
+Add independent npm scripts:
+test:q1
+test:q2
+test:q3
+typecheck
+lint
+Update .gitignore to exclude:
+node_modules/
+.env and real secrets
+Playwright reports
+Test results
+Traces
+Temporary files
+Generated run artifacts
+Keep .env.example tracked.
+Update README.md with:
+Project purpose
+Technology stack
+Repository structure
+Prerequisites
+Planned test commands
+Clear note that the test applications are controlled local fixtures, not actual production Frugal Testing applications.
+Engineering requirements
+Inspect existing files before modifying them.
+Use compatible, stable dependency versions.
+Generate and retain package-lock.json.
+Do not install unnecessary dependencies.
+Keep the project modular and easy to understand.
+Do not generate fake test results, screenshots or reports.
+Do not create placeholder tests that report success without performing assertions.
+Do not implement the Q1, Q2 or Q3 actual test scenarios yet.
+Do not commit or push anything to GitHub.
+Validation
+After creating the foundation:
+Install dependencies.
+Verify Node.js and npm versions.
+Run TypeScript type checking.
+Run ESLint.
+Verify that each npm test command resolves to its intended Playwright configuration, without claiming that the actual assessment tests have passed.
+Final response
+Report:
+Files created and modified.
+Dependencies installed.
+Commands executed.
+Actual validation results.
+Any errors or compatibility issues.
+Stop after Stage 1 and wait for my review.
+Iâ€™ll first confirm the current Node/npm runtime and existing file contents, then create only the foundation files and configuration requested.
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; Write-Output '--- NODE ---'; node --version; Write-Output '--- NPM ---'; npm --version; Write-Output '--- GIT STATUS ---'; git --no-pager status --short --branch
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\README.md"
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\.gitignore"
+}
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm view @playwright/test version engines --json; npm view express version engines --json; npm view zod version engines --json; npm view pino version engines --json; npm view dotenv version engines --json; npm view tsx version engines --json; npm view typescript version engines --json; npm view eslint version engines --json; npm view prettier version engines --json
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm view typescript-eslint version engines peerDependencies --json; npm view @types/node version --json; npm view @types/express version --json; npm view @eslint/js version engines --json; npm view pino-pretty version engines --json
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm view [node@24.24.0](mailto:node@24.24.0) version dist-tags --json
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npm view [typescript@5.9.3](mailto:typescript@5.9.3) version engines --json; npm view @types/node@24 version --json; npm view @types/express@5 version --json
+
+Ran terminal command: Get-Command npm | Format-List Source,Path; npm root -g; npm prefix -g
+
+Ran terminal command: Test-Path 'C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js'; Get-Item 'C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js' | Select-Object FullName
+
+The repository has no existing project configuration to preserve. Iâ€™m now adding the foundation, with exact Node 24.24.0 engine metadata and separate Playwright configs; no assessment tests or business logic will be added.
+
+"Apply Patch" failed
+Completed with input: {"path":"C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\artifacts\\runs\\.gitkeep"}
+Tool execution failed: Error: Failed to find expected lines in C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation\.gitignore:
+# Nx all
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
+
+Read , line 110 to the end
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\.gitignore",
+  "view_range": [
+    110,
+    -1
+  ]
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\README.md"
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\package.json"
+}
+
+Read
+Completed with input: {
+  "path": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\config\\playwright.q1.config.ts"
+}
+
+Edit ,
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node --version; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" install
+
+Dependencies installed successfully under Node 24.24.0. Iâ€™ll now run the strict type check, ESLint, and each Playwright configuration in list mode, keeping the no-tests state explicit.
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run typecheck
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run lint
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run test:q1 -- --list
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run test:q2 -- --list
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run test:q3 -- --list
+Tool execution failed with exit code 1
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; Write-Output '--- SYSTEM NODE ---'; node --version; Write-Output '--- PROJECT NODE ---'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node --version; Write-Output '--- PROJECT NPM ---'; npx --yes -p [node@24.24.0](mailto:node@24.24.0) node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" --version
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; git --no-pager status --short --branch; Write-Output '--- DIFF CHECK ---'; git --no-pager diff --check; Write-Output '--- DIFF STAT ---'; git --no-pager diff --stat; Write-Output '--- PACKAGE LOCK ---'; Test-Path package-lock.json; Get-Item package-lock.json | Select-Object Length,LastWriteTime
+
+Ran terminal command: Set-Location 'C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation'; Write-Output '--- ENV EXAMPLE ---'; git check-ignore -v config/env/.env.example; Write-Output '--- REAL ENV ---'; git check-ignore -v .env; Write-Output '--- GENERATED ARTIFACT ---'; git check-ignore -v artifacts/runs/q1/results.json; Write-Output '--- NODE MODULES ---'; git check-ignore -v node_modules/example.txt
+
+## Stage 1 completed
+
+### Files created
+
+- `package.json`
+- `package-lock.json`
+- `tsconfig.json`
+- `eslint.config.mjs`
+- `prettier.config.mjs`
+- Separate Playwright configurations:
+  - `playwright.q1.config.ts`
+  - `playwright.q2.config.ts`
+  - `playwright.q3.config.ts`
+- `config/env/.env.example`
+- Foundation directories for `src`, `tests`, `scripts`, `prompts`, and `artifacts`, represented by `.gitkeep` files.
+
+### Files modified
+
+- `README.md`
+- `.gitignore`
+
+The README now documents the stack, structure, prerequisites, commands, and the distinction between controlled local fixtures and production Frugal Testing applications.
+
+### Dependencies installed
+
+Installed 204 packages with:
+
+- TypeScript 5.9.3
+- Playwright Test 1.66.1
+- Express 5.3.0
+- Zod 4.6.7
+- Pino 10.4.0
+- dotenv 18.0.10
+- tsx 4.23.16
+- ESLint 10.17.0
+- typescript-eslint 8.76.0
+- Prettier 3.10.3
+- Supporting Node/Express types and Pino Pretty
+
+`npm audit` reported **0 vulnerabilities**.
+
+### Runtime verification
+
+- Project runtime: **Node.js v24.24.0**
+- npm: **11.13.0**
+- Host system `node --version`: **v26.1.0**
+
+The project metadata explicitly requires Node.js `24.24.0`. Validation was performed using the requested runtime through `npx -p node@24.24.0`.
+
+### Validation results
+
+- `npm run typecheck`: **passed**
+- `npm run lint`: **passed**
+- `git diff --check`: **passed**
+- `npm run test:q1 -- --list`: configuration resolved; exit 1 because no tests exist
+- `npm run test:q2 -- --list`: configuration resolved; exit 1 because no tests exist
+- `npm run test:q3 -- --list`: configuration resolved; exit 1 because no tests exist
+
+No assessment tests, screenshots, reports, or fake passing results were created.
+
+### Ignore verification
+
+- `node_modules/`: ignored
+- `.env`: ignored
+- `config/env/.env.example`: tracked/allowed
+- `artifacts/runs/*`: ignored
+- `artifacts/runs/.gitkeep`: retained
+- Playwright reports, test results, traces, temporary files and archives: ignored
+
+No commit or push was performed.
+
+Awaiting your review of Stage 1.
+- Request IDs, timestamps, key, statuses and replay timing attached as JSON evidence
+
+## Q3 status
+
+Implemented:
+
+- Nested open Shadow DOM fixture
+- Genuine closed Shadow DOM boundary
+- Honest `shadowRoot === null` limitation test
+- Controlled test-only closed-root registration hook
+- Raw vanilla JavaScript dynamic pathfinder
+- Semantic `role`, `aria-checked`, and `aria-live` targeting
+- Accessibility-only system prompt
+I am preparing the final submission evidence for my Frugal Testing SDE Assessment.
+Repository:https://github.com/AdhimulamBhargavSaiViswanath-05/frugal-testing-anti-ai-automation
+Local project:C:\Users\DELL\Documents\Projects\p12\frugal-testing-anti-ai-automation
+I am providing an existing GenAI prompt-history document. Treat this document as the primary reference for understanding the prompts, responses, implementation decisions and development process used for Q1, Q2 and Q3.
+Your task is to audit and organize the existing project into a complete, assessment-ready evidence structure.
+PHASE 1 â€“ REVIEW THE PROVIDED GENAI HISTORY
+Read the entire provided prompt-history document.
+Identify which prompts and responses belong to Q1, Q2 and Q3.
+Understand the original implementation requirements and the decisions made during development.
+Compare the documented conversations against the actual source code.
+Identify missing implementation details, inconsistencies and documentation gaps.
+Preserve the original prompts and responses without rewriting them as if they were different conversations.
+Do not fabricate prompts, AI responses, execution outputs or development history.
+PHASE 2 â€“ AUDIT THE EXISTING IMPLEMENTATION
+Review the existing implementations independently.
+Q1:
+src/q1/
+config/playwright.q1.config.ts
+Relevant Q1 tests
+Q2:
+src/q2/
+config/playwright.q2.config.ts
+Relevant Q2 tests
+Q3:
+src/q3/
+config/playwright.q3.config.ts
+Relevant Q3 tests
+Verify that the implementations match the original assessment specifications.
+Do not unnecessarily rewrite working implementations.
+If any correction is necessary:
+Explain the issue.
+Make the smallest appropriate change.
+Preserve existing working functionality.
+Validate the modification using the relevant tests.
+Do not claim a test passed unless it was actually executed successfully.
+PHASE 3 â€“ PREPARE THE EVIDENCE STRUCTURE
+Create the following structure inside a separate assessment-evidence directory:
+Q1 - UI Race Conditions & Visual Regression/01 - Output/02 - Source Code/03 - Workflow Video/04 - GenAI History/
+Q2 - Cryptographic API Chaining & Idempotency/01 - Output/02 - Source Code/03 - Workflow Video/04 - GenAI History/
+Q3 - Shadow DOM & Accessibility Prompting/01 - Output/02 - Source Code/03 - Workflow Video/04 - GenAI History/
+For each question:
+01 - Output:Include genuine execution logs, screenshots, reports and relevant output evidence that already exists or can be generated by actually running the implementation.
+02 - Source Code:Include the complete question-specific source code, relevant test files and required configuration files. Include shared dependencies/configuration where necessary so the implementation can be understood and reproduced.
+03 - Workflow Video:Create a README explaining the exact workflow and the evidence that needs to be recorded. Do not create fake videos or claim that a video has been recorded.
+04 - GenAI History:Organize the original prompts and responses relevant to that particular question. Include additional genuine prompts and responses from this review only if new modifications are actually performed.
+PHASE 4 â€“ CREATE QUESTION-WISE DOCUMENTATION
+Create a README.md inside each question's evidence directory.
+Each README must explain:
+Assessment objective.
+Implemented architecture.
+Important source files.
+Execution commands.
+Expected behaviour.
+Actual validation results.
+Evidence files included.
+Any limitations or pending manual evidence.
+Make the documentation consistent with the real implementation.
+PHASE 5 â€“ VALIDATE EVERYTHING
+Run the available project checks:
+npm run typechecknpm run lintnpm run test:q1npm run test:q2npm run test:q3
+Record actual results.
+Do not modify test logic merely to make tests pass.
+PHASE 6 â€“ GIT MANAGEMENT
+Review all changes using git status and git diff.
+Ensure that no secrets, access tokens, personal credentials or unrelated files are included.
+Do not delete or overwrite existing working project files.
+Stage only the intended changes.
+Create a meaningful commit describing the assessment evidence organization and any actual corrections.
+Push only after reporting the commit details and obtaining my confirmation.
+FINAL RESPONSE REQUIRED
+Provide:
+Summary of the audit.
+Exact files organized under Q1, Q2 and Q3.
+Missing evidence that I must manually provide.
+Test execution results.
+Files changed or newly created.
+Git commit hash.
+Any pending tasks before uploading to Google Drive.
+Important:The objective is to prepare a genuine, technically accurate assessment submission. Do not fabricate evidence, do not unnecessarily modify working code, and do not mark manual activities as completed.

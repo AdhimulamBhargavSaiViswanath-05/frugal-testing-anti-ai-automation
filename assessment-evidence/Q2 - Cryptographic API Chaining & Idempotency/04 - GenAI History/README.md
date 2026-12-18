@@ -1,12 +1,19 @@
 # Q2 GenAI History
 
-The original document is preserved as:
+## Files
 
-- `original-frugaltesting-prompt-history.docx`
-- `q2-and-full-project-history-extracted.txt`
+- `q2-prompt-history.txt` contains the chronological, verbatim excerpts relevant to Q2.
+- The unchanged master document is `../../original-frugaltesting-prompt-history.docx`.
+- Its complete extracted text is `../../original-prompt-history-extracted.txt`.
+- The complete combined Q2/Q3 implementation conversation is preserved once in
+  `../../q2-q3-joint-prompt-history.txt`.
+- The current evidence-audit continuation is recorded once at `../../review-addendum.md`.
 
-The relevant history includes the Q2 idempotency requirements, secure-before-cache design,
-unsafe replay demonstration, and evidence attachment correction.
+The Q2 transcript includes the original assessment and shared planning context, the Q2-specific
+implementation result, and the final evidence-organization conversation. It omits Q1-only
+implementation exchanges. The joint transcript retains the full original context of the combined
+Q2/Q3 request and response.
 
-No prompt or response was rewritten. The text copy is an extracted representation of the original
-Word document.
+The Q2 excerpts are selected from master transcript lines 1-1096, 3202-3214, and 3279-3357.
+Original wording and chronological order are retained; the line ranges refer to the complete
+extracted master.

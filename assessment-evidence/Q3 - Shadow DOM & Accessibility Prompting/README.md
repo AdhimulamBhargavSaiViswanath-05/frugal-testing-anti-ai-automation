@@ -16,11 +16,16 @@ test-only closed-root instrumentation, semantic target lookup, and a safe access
 
 ## Execution
 
+Run under Node.js 24.24.0 from the repository root:
+
 ```powershell
 npm run test:q3
 npm run typecheck
 npm run lint
 ```
+
+To reproduce using the included source copy, change to `02 - Source Code`, run `npm ci`, then run
+`npm run test:q3`.
 
 Live fixture:
 
@@ -32,11 +37,15 @@ Open `http://127.0.0.1:3003/`.
 
 ## Actual validation
 
+- The saved JSON report started at `2026-12-18T17:23:05.352Z` and records 3 expected, 0
+  unexpected tests.
 - Closed-root external access test: passed.
 - Semantic pathfinder test: passed.
 - System prompt restrictions test: passed.
 - The closed root is not reachable through ordinary `element.shadowRoot`.
 - The test hook is an application-provided test instrumentation mechanism, not a browser bypass.
+- The passing run produced no screenshots or traces; the configuration retains those only on
+  failure. The JSON result and HTML report are the included execution outputs.
 
 ## Evidence included
 
@@ -46,8 +55,14 @@ Open `http://127.0.0.1:3003/`.
 - `01 - Output/test-q3.log`
 - `01 - Output/typecheck.log`
 - `01 - Output/lint.log`
-- `02 - Source Code/`
-- `04 - GenAI History/`
+- `02 - Source Code/` contains the Q3 source, test, matching `config/` path, and shared
+  package/configuration files. Its structure mirrors the repository, and `npm run test:q3` resolves
+  to the copied Q3 config.
+- `04 - GenAI History/q3-prompt-history.txt` contains the chronological Q3-specific excerpts.
+- The complete combined Q2/Q3 implementation conversation is preserved once in
+  `../q2-q3-joint-prompt-history.txt`.
+- The unchanged master DOCX is at `../original-frugaltesting-prompt-history.docx`; the complete
+  extracted transcript is at `../original-prompt-history-extracted.txt`.
 
 ## Pending manual evidence
 
