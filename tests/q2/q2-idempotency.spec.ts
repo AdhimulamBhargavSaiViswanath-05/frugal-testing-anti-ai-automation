@@ -4,7 +4,9 @@ import { createIdempotencyKey } from "../../src/q2/helpers/idempotency.js";
 
 const AUTHORIZATION = "Bearer q2-local-test-token";
 
-test("secure Q2 gateway authenticates before idempotency cache", async ({ request }) => {
+test("secure Q2 gateway authenticates before idempotency cache", async ({
+  request,
+}, testInfo) => {
   const postBody = JSON.stringify({
     guestName: "Local Test Guest",
     roomType: "suite",
@@ -39,6 +41,7 @@ test("secure Q2 gateway authenticates before idempotency cache", async ({ reques
     },
   });
   expect(authenticated.status()).toBe(200);
+  const authenticatedJson = (await authenticated.json()) as { requestId: string };
 
   const replayStart = Date.now();
   const replay = await request.put(`/api/bookings/${postJson.booking.id}`, {
@@ -51,7 +54,32 @@ test("secure Q2 gateway authenticates before idempotency cache", async ({ reques
   const replayElapsedMs = Date.now() - replayStart;
   expect(replayElapsedMs).toBeLessThanOrEqual(500);
   expect(replay.status()).toBe(401);
-  expect((await replay.json()).error).toBe("Authentication required");
+  const replayJson = (await replay.json()) as {
+    requestId: string;
+    error: string;
+  };
+  expect(replayJson.error).toBe("Authentication required");
+
+  await testInfo.attach("q2-secure-evidence", {
+    contentType: "application/json",
+    body: Buffer.from(
+      JSON.stringify(
+        {
+          timestamp,
+          idempotencyKey: key,
+          bookingId: postJson.booking.id,
+          postRequestId: postJson.requestId,
+          authenticatedRequestId: authenticatedJson.requestId,
+          replayRequestId: replayJson.requestId,
+          authenticatedStatus: authenticated.status(),
+          replayStatus: replay.status(),
+          replayElapsedMs,
+        },
+        null,
+        2,
+      ),
+    ),
+  });
 });
 
 test("unsafe cache-first mode demonstrates unauthenticated replay vulnerability", async ({
