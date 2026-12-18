@@ -59,6 +59,8 @@ Open `http://127.0.0.1:3002/`.
 - `02 - Source Code/` contains the Q2 source, test, matching `config/` path, and shared
   package/configuration files. Its structure mirrors the repository, and `npm run test:q2` resolves
   to the copied Q2 config.
+- `03 - Workflow Video/q2_workflow_video_explanation.mp4` is included using Git LFS.
+- `03 - Workflow Video/README.md` describes the recording and reproduction steps.
 - `04 - GenAI History/q2-prompt-history.txt` contains the chronological Q2-specific excerpts.
 - The complete combined Q2/Q3 implementation conversation is preserved once in
   `../q2-q3-joint-prompt-history.txt`.
@@ -66,8 +68,5 @@ Open `http://127.0.0.1:3002/`.
   extracted transcript is at `../original-prompt-history-extracted.txt`.
 
 The test uses fake local authentication only. It does not expose a real token or external service.
-
-## Pending manual evidence
-
-- A genuine workflow video was not created.
-- The reports contain actual Playwright execution evidence, but no manual API walkthrough is included.
+The workflow video is a separate manual walkthrough; the JSON and HTML reports contain the
+automated execution evidence.
