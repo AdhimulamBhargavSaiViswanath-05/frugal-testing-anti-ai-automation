@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q1 Controlled E-commerce Fixture</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
+      <p class="brand">Q1 Fixture Store</p>
+      <nav aria-label="Store navigation">
+        <button id="products-link" type="button" aria-controls="products-view">Products</button>
+        <button id="cart-link" type="button" aria-controls="cart-view">
+          Cart <span id="cart-count" aria-label="Cart item count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section id="products-view" aria-labelledby="products-heading">
+        <h1 id="products-heading">Products</h1>
+        <p id="products-status" role="status" aria-live="polite">Loading products...</p>
+        <div id="product-list" aria-busy="true" aria-live="polite">
+          <div id="product-skeleton" class="skeleton" aria-label="Loading products">
+            <span class="skeleton-line"></span>
+            <span class="skeleton-line short"></span>
+            <span class="skeleton-button"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="cart-view" aria-labelledby="cart-heading" hidden>
+        <h1 id="cart-heading">Your cart</h1>
+        <div id="cart-empty" hidden>No items in the cart.</div>
+        <article id="cart-item" aria-labelledby="cart-product-name" hidden>
+          <h2 id="cart-product-name"></h2>
+          <p id="cart-product-price"></p>
+          <p>Selected size: <span id="cart-size"></span></p>
+          <label for="quantity-input">Quantity</label>
+          <input id="quantity-input" type="number" min="1" step="1" value="1" />
+          <button id="quantity-update" type="button">Update quantity</button>
+          <p id="quantity-error" role="alert" aria-live="assertive" hidden></p>
+          <p id="quantity-status" role="status" aria-live="polite"></p>
+        </article>
+        <button id="continue-shopping" type="button">Continue shopping</button>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -13,8 +13,17 @@ declare global {
 test("ordinary JavaScript cannot traverse a genuine closed root", async ({ page }) => {
   await page.goto("/");
   const closedRoot = await page.evaluate(() => {
-    const host = document.querySelector("main")?.children.item(2);
-    return host?.shadowRoot;
+    const main = document.querySelector("main");
+    const outerHost = main?.querySelector(
+      '[role="region"][aria-label="Open outer root"]',
+    );
+    const innerHost = outerHost?.shadowRoot?.querySelector(
+      '[role="region"][aria-label="Open inner root"]',
+    );
+    const closedHost = innerHost?.shadowRoot?.querySelector(
+      '[role="region"][aria-label="Closed boundary"]',
+    );
+    return closedHost?.shadowRoot ?? null;
   });
   expect(closedRoot).toBeNull();
 });
@@ -42,6 +51,8 @@ test("system prompt restricts selectors and requires safe semantic behavior", as
   expect(prompt).toContain("aria-checked");
   expect(prompt).toContain("aria-live");
   expect(prompt).toContain("Never use CSS classes");
+  expect(prompt).toContain("element IDs");
+  expect(prompt).toContain("position-based selectors");
   expect(prompt).toContain("absolute XPath");
   expect(prompt).toContain("Re-evaluate semantic state");
   expect(prompt).toContain("Never guess");

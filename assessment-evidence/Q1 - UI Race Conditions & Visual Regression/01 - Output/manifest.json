@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "runId": "2026-12-18T22-51-47-163Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "browser": "161.0.8219.4"
+  },
+  "productInterception": {
+    "routeStartTimestamp": 1797614514774,
+    "selectedDelayMs": 4940,
+    "routeFulfillmentTimestamp": 1797614519747,
+    "browserResourceTiming": {
+      "startTime": 28.5,
+      "responseEnd": 5002.70000000298,
+      "duration": 4974.20000000298
+    }
+  },
+  "domTransition": {
+    "states": [
+      {
+        "timestamp": 66,
+        "ariaBusy": "true",
+        "skeletonVisible": true,
+        "productCount": 0
+      },
+      {
+        "timestamp": 5005.70000000298,
+        "ariaBusy": "false",
+        "skeletonVisible": false,
+        "productCount": 2
+      }
+    ],
+    "skeletonRemovedAt": 5005.70000000298,
+    "finalState": {
+      "timestamp": 5005.70000000298,
+      "ariaBusy": "false",
+      "skeletonVisible": false,
+      "productCount": 2
+    },
+    "firstSizeSelectorBox": {
+      "x": 213,
+      "y": 305.78125,
+      "width": 52,
+      "height": 36
+    }
+  },
+  "raceTiming": {
+    "skeletonRemovedAt": 5005.70000000298,
+    "firstClickAt": 5034.9000000059605,
+    "secondClickAt": 5048.300000011921,
+    "firstDeltaMs": 29.200000002980232,
+    "secondDeltaMs": 42.6000000089407,
+    "clickIntervalMs": 13.400000005960464
+  },
+  "quantityInterception": {
+    "request": {
+      "method": "PUT",
+      "url": "http://127.0.0.1:3001/api/cart/quantity",
+      "postData": "{\"productId\":\"trail-runner\",\"quantity\":2}"
+    },
+    "originalStatus": 200,
+    "originalBody": "{\"quantity\":2,\"lineTotal\":259.98,\"status\":\"ok\"}",
+    "injectedBody": "{\"quantity\":2.5,\"lineTotal\":\"invalid\",\"status\":\"ok\"}",
+    "routeStartTimestamp": 1797614520059,
+    "routeFulfillmentTimestamp": 1797614520093,
+    "browserResourceTiming": {
+      "startTime": 5314,
+      "responseEnd": 5349.20000000298,
+      "duration": 35.20000000298023
+    }
+  },
+  "consoleMessages": [
+    {
+      "type": "info",
+      "text": "[q1] telemetry {type: products_loaded, timestamp: 5005, count: 2}"
+    },
+    {
+      "type": "info",
+      "text": "[q1] telemetry {type: size_selected, timestamp: 5035, productId: trail-runner, size: 7}"
+    },
+    {
+      "type": "info",
+      "text": "[q1] telemetry {type: size_selected, timestamp: 5048.4000000059605, productId: trail-runner, size: 7}"
+    },
+    {
+      "type": "info",
+      "text": "[q1] telemetry {type: product_added, timestamp: 5130, productId: trail-runner, size: 7}"
+    },
+    {
+      "type": "error",
+      "text": "[q1] invalid quantity response {reason: Invalid quantity response schema}"
+    }
+  ],
+  "pageErrors": [],
+  "telemetry": [
+    {
+      "type": "products_loaded",
+      "timestamp": 5005,
+      "count": 2
+    },
+    {
+      "type": "size_selected",
+      "timestamp": 5035,
+      "productId": "trail-runner",
+      "size": "7"
+    },
+    {
+      "type": "size_selected",
+      "timestamp": 5048.4000000059605,
+      "productId": "trail-runner",
+      "size": "7"
+    },
+    {
+      "type": "product_added",
+      "timestamp": 5130,
+      "productId": "trail-runner",
+      "size": "7"
+    },
+    {
+      "type": "invalid_quantity_response",
+      "timestamp": 5350.600000008941,
+      "reason": "Invalid quantity response schema"
+    }
+  ],
+  "screenshots": {
+    "beforeCorruption": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\artifacts\\runs\\2026-12-18T22-51-47-163Z\\q1\\cart-before-corruption.png",
+    "afterCorruption": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\artifacts\\runs\\2026-12-18T22-51-47-163Z\\q1\\cart-after-corruption.png",
+    "baseline": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\tests\\q1\\baselines\\cart-fallback-chromium.png"
+  },
+  "assertions": [
+    {
+      "name": "Product route delay is between 3 and 6 seconds",
+      "passed": true
+    },
+    {
+      "name": "Busy and skeleton loading transition completed",
+      "passed": true
+    },
+    {
+      "name": "Two browser clicks occurred within 100 milliseconds",
+      "passed": true
+    },
+    {
+      "name": "Selected product was added and cart opened",
+      "passed": true
+    },
+    {
+      "name": "Malformed quantity response preserved valid quantity",
+      "passed": true
+    },
+    {
+      "name": "Fallback telemetry and page error state were captured",
+      "passed": true
+    },
+    {
+      "name": "Cart fallback screenshot matches approved baseline",
+      "passed": true
+    }
+  ],
+  "error": null
+}

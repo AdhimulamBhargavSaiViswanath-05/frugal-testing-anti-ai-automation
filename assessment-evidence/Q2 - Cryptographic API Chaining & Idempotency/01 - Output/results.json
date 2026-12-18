@@ -1,0 +1,224 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\DELL\\AppData\\Local\\npm-cache\\_npx\\fc23813621ce8aaa\\node_modules\\node\\bin\\node.exe",
+      "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=config/playwright.q2.config.ts"
+    ],
+    "configFile": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\config\\playwright.q2.config.ts",
+    "rootDir": "C:/Users/DELL/Documents/Projects/p12/frugal-testing-anti-ai-automation/tests/q2",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/DELL/Documents/Projects/p12/frugal-testing-anti-ai-automation/artifacts/runs/q2/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/DELL/Documents/Projects/p12/frugal-testing-anti-ai-automation/tests/q2",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\artifacts\\runs\\q2\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\tests\\q2",
+        "snapshotDir": "C:\\Users\\DELL\\Documents\\Projects\\p12\\frugal-testing-anti-ai-automation\\tests\\q2",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3002",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../artifacts/runs/q2/playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../artifacts/runs/q2/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "cwd": "..",
+      "command": "npx --yes -p node@24.24.0 node node_modules/tsx/dist/cli.mjs src/q2/mock-server/server.ts",
+      "url": "http://127.0.0.1:3002/",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "NODE_ENV": "test",
+        "Q2_PORT": "3002"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "q2-idempotency.spec.ts",
+      "file": "q2-idempotency.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "secure Q2 gateway authenticates before idempotency cache",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 86,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T17:22:25.446Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "q2-secure-evidence",
+                      "contentType": "application/json",
+                      "body": "ewogICJ0aW1lc3RhbXAiOiAiMjAyNi0xMi0xOFQxNzoyMjoyNS41MjNaIiwKICAiaWRlbXBvdGVuY3lLZXkiOiAiODE0NjNiMjRiNDM0NDdmMzg1MTU4NDU4OTI3MjQ3NzUxNzcyNjgxNmIyMWQxMWEwMjVhZDIzMzkyOWMwYzExMSIsCiAgImJvb2tpbmdJZCI6ICI3YWU3YzhjYi1jZjJiLTRmZmQtYWNlZi00NDY0ZmE5Zjg5ZjIiLAogICJwb3N0UmVxdWVzdElkIjogImM2ZWNlNTcyLWFhODMtNGE0YS05ZDllLWZlNDM2YTEyYzhmOSIsCiAgImF1dGhlbnRpY2F0ZWRSZXF1ZXN0SWQiOiAiZTE5ZmYwNTItOGQzNy00YTI5LWJiM2QtOGVhYWFiNjA3ZjAyIiwKICAicmVwbGF5UmVxdWVzdElkIjogImFkMmE1YWVmLWIxYmMtNDNmNS1iYTM4LWY3NGIxZmNlZGJhYiIsCiAgImF1dGhlbnRpY2F0ZWRTdGF0dXMiOiAyMDAsCiAgInJlcGxheVN0YXR1cyI6IDQwMSwKICAicmVwbGF5RWxhcHNlZE1zIjogNQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25e4d4253f4d2e206bcf-ecffee91bf6286b1d665",
+          "file": "q2-idempotency.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "unsafe cache-first mode demonstrates unauthenticated replay vulnerability",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 37,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T17:22:25.560Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "q2-unsafe-evidence",
+                      "contentType": "application/json",
+                      "body": "ewogICJ0aW1lc3RhbXAiOiAiMjAyNi0xMi0xOFQxNzoyMjoyNS41NzRaIiwKICAicmF3UHV0Qm9keSI6ICJ7XCJndWVzdE5hbWVcIjpcIlVuc2FmZSBEZW1vIEd1ZXN0XCIsXCJyb29tVHlwZVwiOlwic3RhbmRhcmRcIixcIm5pZ2h0c1wiOjJ9IiwKICAiaWRlbXBvdGVuY3lLZXkiOiAiZmY0Y2VlZWNlZGJiOTgzZmY4ZTUzZTQ2NzI2NDZkZWYyNTQxZWQ3NTczYjA5ZTljMTgwNWUyZWViNjIzNTc3MCIsCiAgImJvb2tpbmdJZCI6ICI5ZmMyM2QzMS00ODkzLTQ4YzAtOTVhMC1iOTIxMjhjNzRmYjQiLAogICJwb3N0UmVxdWVzdElkIjogImY1YzY5NWZkLWE2YjEtNGNhNS1iMDIwLTIxMzNiODJmNmQxYyIsCiAgImF1dGhlbnRpY2F0ZWRSZXF1ZXN0SWQiOiAiODdmMjRlOGItYmE1ZS00YzRjLTgxZTMtZDEwMTIwZjg1MWU4IiwKICAicmVwbGF5UmVxdWVzdElkIjogIjg3ZjI0ZThiLWJhNWUtNGM0Yy04MWUzLWQxMDEyMGY4NTFlOCIsCiAgImF1dGhlbnRpY2F0ZWRTdGF0dXMiOiAyMDAsCiAgInJlcGxheVN0YXR1cyI6IDIwMCwKICAicmVwbGF5QXV0aFByZXNlbnQiOiBmYWxzZSwKICAicmVwbGF5TW9kZSI6ICJ1bnNhZmUiCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "25e4d4253f4d2e206bcf-34481144326387047d65",
+          "file": "q2-idempotency.spec.ts",
+          "line": 85,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T17:22:21.930Z",
+    "duration": 3894.3859999999995,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

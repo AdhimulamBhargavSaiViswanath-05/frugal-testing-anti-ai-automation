@@ -15,17 +15,23 @@ export const SHADOW_PATHFINDER_SCRIPT = `
     throw new Error("Main fixture is unavailable");
   }
 
-  const outerHost = main.children.item(1);
+  const outerHost = main.querySelector(
+    '[role="region"][aria-label="Open outer root"]',
+  );
   if (!outerHost || !outerHost.shadowRoot) {
     throw new Error("Open outer root is unavailable");
   }
 
-  const innerHost = outerHost.shadowRoot.firstElementChild;
+  const innerHost = outerHost.shadowRoot.querySelector(
+    '[role="region"][aria-label="Open inner root"]',
+  );
   if (!innerHost || !innerHost.shadowRoot) {
     throw new Error("Open inner root is unavailable");
   }
 
-  const closedHost = innerHost.shadowRoot.firstElementChild;
+  const closedHost = innerHost.shadowRoot.querySelector(
+    '[role="region"][aria-label="Closed boundary"]',
+  );
   if (!closedHost || closedHost.shadowRoot !== null) {
     throw new Error("Closed root boundary was not preserved");
   }

@@ -84,7 +84,7 @@ test("secure Q2 gateway authenticates before idempotency cache", async ({
 
 test("unsafe cache-first mode demonstrates unauthenticated replay vulnerability", async ({
   request,
-}) => {
+}, testInfo) => {
   const post = await request.post("/api/bookings", {
     data: JSON.stringify({
       guestName: "Unsafe Demo Guest",
@@ -93,20 +93,28 @@ test("unsafe cache-first mode demonstrates unauthenticated replay vulnerability"
     }),
     headers: { "content-type": "application/json" },
   });
-  const postJson = (await post.json()) as { booking: { id: string } };
+  const postJson = (await post.json()) as {
+    requestId: string;
+    booking: { id: string };
+  };
   const body = JSON.stringify({
     guestName: "Unsafe Demo Guest",
     roomType: "standard",
     nights: 2,
   });
-  const key = createIdempotencyKey(body, new Date().toISOString());
+  const timestamp = new Date().toISOString();
+  const key = createIdempotencyKey(body, timestamp);
   const headers = {
     "content-type": "application/json",
     authorization: AUTHORIZATION,
     "idempotency-key": key,
   };
-  expect((await request.put(`/api/bookings/${postJson.booking.id}`, { data: body, headers })).status())
-    .toBe(200);
+  const authenticated = await request.put(`/api/bookings/${postJson.booking.id}`, {
+    data: body,
+    headers,
+  });
+  expect(authenticated.status()).toBe(200);
+  const authenticatedJson = (await authenticated.json()) as { requestId: string };
 
   const replay = await request.put(`/api/bookings/${postJson.booking.id}`, {
     data: body,
@@ -117,5 +125,32 @@ test("unsafe cache-first mode demonstrates unauthenticated replay vulnerability"
     },
   });
   expect(replay.status()).toBe(200);
-  expect((await replay.json()).booking.status).toBe("updated");
+  const replayJson = (await replay.json()) as {
+    requestId: string;
+    booking: { status: string };
+  };
+  expect(replayJson.booking.status).toBe("updated");
+
+  await testInfo.attach("q2-unsafe-evidence", {
+    contentType: "application/json",
+    body: Buffer.from(
+      JSON.stringify(
+        {
+          timestamp,
+          rawPutBody: body,
+          idempotencyKey: key,
+          bookingId: postJson.booking.id,
+          postRequestId: postJson.requestId,
+          authenticatedRequestId: authenticatedJson.requestId,
+          replayRequestId: replayJson.requestId,
+          authenticatedStatus: authenticated.status(),
+          replayStatus: replay.status(),
+          replayAuthPresent: false,
+          replayMode: "unsafe",
+        },
+        null,
+        2,
+      ),
+    ),
+  });
 });

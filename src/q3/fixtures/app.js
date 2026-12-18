@@ -13,15 +13,21 @@ window.__Q3_TEST_INSTRUMENTATION__ = {
 
 const outerHost = document.querySelector("#open-outer-host");
 outerHost.id = `outer-${suffix}`;
+outerHost.setAttribute("role", "region");
+outerHost.setAttribute("aria-label", "Open outer root");
 const outerRoot = outerHost.attachShadow({ mode: "open" });
 
 const innerHost = document.createElement("section");
 innerHost.id = `inner-${suffix}`;
+innerHost.setAttribute("role", "region");
+innerHost.setAttribute("aria-label", "Open inner root");
 outerRoot.append(innerHost);
 const innerRoot = innerHost.attachShadow({ mode: "open" });
 
 const closedHost = document.createElement("div");
 closedHost.id = `closed-${suffix}`;
+closedHost.setAttribute("role", "region");
+closedHost.setAttribute("aria-label", "Closed boundary");
 innerRoot.append(closedHost);
 const closedRoot = closedHost.attachShadow({ mode: "closed" });
 window.__Q3_TEST_INSTRUMENTATION__.registerClosedRoot("nested-closed", closedRoot);
