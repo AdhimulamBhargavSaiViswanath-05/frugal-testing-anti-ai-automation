@@ -72,12 +72,15 @@ execution window. Uncertain dispatch is diagnosed as a failure rather than retri
 - `02 - Source Code/` contains the Q1 source, test, baseline, matching `config/` path, and shared
   package/configuration files. Its structure mirrors the repository, and `npm run test:q1` resolves
   to the copied Q1 config.
+- `03 - Workflow Video/q1_workflow_video_explanation.mp4` is included using Git LFS.
+- `03 - Workflow Video/README.md` describes the recording and evidence.
 - `04 - GenAI History/q1-prompt-history.txt` contains the chronological Q1 transcript excerpts.
 - The unchanged master DOCX is at `../original-frugaltesting-prompt-history.docx`; the complete
   extracted transcript is at `../original-prompt-history-extracted.txt`.
 
-## Pending manual evidence
+The workflow recording is a separate manual walkthrough; exact measured timing is supported by
+the saved manifest and Playwright test report.
 
-- A genuine workflow recording is not included.
-- The approved visual baseline is source evidence, not a regenerated run artifact.
-- Any live-application walkthrough must be recorded separately.
+## Visual baseline note
+
+The approved visual baseline is source evidence, not a regenerated run artifact.
